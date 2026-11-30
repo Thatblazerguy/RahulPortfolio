@@ -1,0 +1,325 @@
+/* ── Chapter 02 · Project wheel ───────────────────────────
+   One pinned section, no background of its own: the studio canvas
+   shows through like everywhere else. Scroll turns the wheel. */
+.pw {
+  position: relative;
+  z-index: 1;
+}
+.pw-track {
+  position: relative;
+  /* five projects: ring + five turns and dwells */
+  height: 700vh;
+  height: 700svh;
+}
+.pw-sticky {
+  /* One axis for all three columns: the wheel stage, the details panel and the
+     3D slot are all centred on --pw-axis. --pw-card-w mirrors the wheel's front
+     card (stage height × cardH × 1.45, capped at cardMaxW of the width). */
+  --pw-top: 5.5rem;
+  --pw-bottom: 3.5rem;
+  --pw-axis: calc(50% + (var(--pw-top) - var(--pw-bottom)) / 2);
+  --pw-stage-h: calc(100svh - var(--pw-top) - var(--pw-bottom));
+  --pw-card-w: min(calc(var(--pw-stage-h) * 0.638), 36vw);
+  --pw-gap: clamp(1.25rem, 2.6vw, 2.75rem);
+  --pw-rail: calc(var(--gutter) + 4.75rem);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.pw-tag {
+  position: absolute;
+  top: 5rem;
+  left: var(--gutter);
+  z-index: 3;
+  margin: 0;
+}
+.pw-idx {
+  color: var(--ink);
+}
+
+/* wheel stage: symmetric about the axis */
+.pw-stage {
+  position: absolute;
+  inset: var(--pw-top) 0 var(--pw-bottom);
+}
+.pw-wheel {
+  font-weight: var(--fw-medium);
+}
+/* the ring title ("Five projects") and the front card's title: Nebula display */
+.pw-wheel .ww-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-synthesis: none;
+  text-transform: var(--display-case);
+  letter-spacing: var(--display-tracking);
+  word-spacing: var(--display-word-spacing);
+  line-height: 1;
+}
+.pw-wheel [role='listbox'] {
+  cursor: default;
+}
+.pw-wheel ol {
+  font-family: var(--font-sans);
+  letter-spacing: var(--tracking-meta);
+  top: 0 !important;
+  right: var(--pw-rail) !important;
+}
+
+/* left column: details, sized to the space left of the card so it never dominates */
+.pw-panel {
+  position: absolute;
+  z-index: 4;
+  left: var(--gutter);
+  top: var(--pw-axis);
+  transform: translateY(-50%);
+  width: min(23rem, calc(50% - var(--pw-card-w) / 2 - var(--pw-gap) - var(--gutter)));
+  pointer-events: none;
+}
+.pw-card {
+  pointer-events: auto;
+  padding: clamp(1rem, 0.7rem + 0.8vw, 1.5rem);
+  border-radius: var(--r-lg);
+}
+/* one grid cell holds the five invisible sizers and the live card on top */
+.pw-deck {
+  display: grid;
+}
+.pw-deck > .pw-card {
+  grid-area: 1 / 1;
+}
+.pw-card--sizer {
+  visibility: hidden;
+  pointer-events: none;
+}
+/* the live card stretches to the tallest project; its actions sit on the bottom edge
+   so the buttons land in the same place for every project */
+.pw-card--live {
+  display: flex;
+  flex-direction: column;
+}
+/* every action row, sizers included, reserves the tallest project's row height */
+.pw-deck .pw-links {
+  box-sizing: content-box;
+  min-height: var(--pw-links-h, 0px);
+  align-content: flex-start;
+}
+.pw-card--live .pw-links {
+  margin-top: auto;
+  padding-top: 1.1rem;
+}
+
+/* right column: where the 3D object is fitted (see CameraRig / EXHIBIT_BOX) */
+.pw-slot {
+  position: absolute;
+  top: var(--pw-axis);
+  left: calc(50% + var(--pw-card-w) / 2 + var(--pw-gap));
+  right: var(--pw-rail);
+  height: min(calc(var(--pw-card-w) / 1.45 * 1.3), 62svh);
+  transform: translateY(-50%);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.pw-meta {
+  margin: 0 0 0.6rem;
+}
+.pw-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 22px;
+  margin-bottom: 0.7rem;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: rgb(84 139 255 / 0.1);
+  color: #2f6bf0;
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-meta);
+}
+.pw-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 0 3px rgb(84 139 255 / 0.18);
+}
+.pw-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 0.9rem + 1.4vw, 2.2rem);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.02;
+}
+.pw-title--primary {
+  font-size: clamp(1.7rem, 1rem + 1.6vw, 2.5rem);
+}
+.pw-desc {
+  margin: 0.7rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.pw-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.8rem 1rem;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+.pw-facts {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pw-facts li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.84rem;
+}
+.pw-facts li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 8px;
+  height: 1px;
+  background: var(--blue);
+}
+.pw-stat {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  margin: 0;
+  text-align: right;
+}
+.pw-stat-v {
+  font-size: clamp(1.6rem, 1.2rem + 1vw, 2.2rem);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.pw-stat .label {
+  max-width: 8rem;
+  font-size: var(--fs-micro);
+}
+.pw-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pw-tech .chip {
+  height: 23px;
+  font-size: var(--fs-micro);
+  background: rgb(255 255 255 / 0.6);
+}
+.pw-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 1.1rem;
+}
+.pw-links .btn {
+  --h: 40px;
+  padding: 0 16px;
+  font-size: 0.82rem;
+}
+.pw-textlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 2px;
+}
+.pw-textlink svg {
+  width: 13px;
+  height: 13px;
+}
+.pw-private {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  color: var(--slate);
+}
+.pw-private svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* phone list: hidden on larger screens */
+.pw-list {
+  display: none;
+}
+
+/* tablets: wheel on top, details underneath */
+@media (max-width: 1100px) {
+  /* tablets: wheel + object share the top band, details below */
+  .pw-sticky {
+    --pw-bottom: 46svh;
+    --pw-card-w: min(calc(var(--pw-stage-h) * 0.638), 34vw);
+    --pw-rail: var(--gutter);
+  }
+  .pw-slot {
+    height: calc(var(--pw-stage-h) * 0.8);
+  }
+  .pw-panel {
+    top: auto;
+    bottom: 88px;
+    transform: none;
+    left: var(--gutter);
+    right: var(--gutter);
+    width: auto;
+    max-width: 40rem;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 719px) {
+  .pw-track {
+    display: none;
+  }
+  .pw-list {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 5rem var(--gutter) 3rem;
+    list-style: none;
+  }
+  .pw-item {
+    overflow: hidden;
+    border-radius: var(--r-lg);
+  }
+  .pw-cover {
+    display: block;
+    aspect-ratio: 1.45;
+    background: var(--surface-2);
+  }
+  .pw-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .pw-item-body {
+    padding: 1.1rem;
+  }
+  .pw-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px 14px;
+  }
+}

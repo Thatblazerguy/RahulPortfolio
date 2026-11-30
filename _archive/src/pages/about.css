@@ -1,0 +1,124 @@
+.about-page {
+  position: relative;
+  z-index: 1;
+  padding-bottom: clamp(5rem, 10vw, 9rem);
+  background:
+    radial-gradient(60% 40% at 80% 0%, rgb(84 139 255 / 0.07), transparent 70%),
+    var(--bg);
+}
+.ap-hero {
+  padding-top: clamp(8rem, 18vh, 12rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+.ap-idx {
+  color: var(--ink);
+}
+.ap-title {
+  margin: 1.5rem 0 0;
+}
+.ap-title .serif {
+  text-transform: lowercase;
+  color: var(--accent-ink);
+}
+.ap-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 6vw, 7rem);
+  align-items: start;
+}
+.ap-copy p {
+  margin: 0 0 1.25rem;
+  max-width: 40rem;
+  color: var(--ink-2);
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+}
+.ap-copy .ap-lead {
+  color: var(--ink);
+  font-size: clamp(1.35rem, 1rem + 1vw, 1.9rem);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+.ap-principle {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.ap-principle p {
+  margin: 0.75rem 0 0;
+  font-size: clamp(1.8rem, 1.2rem + 2vw, 3rem);
+  line-height: 1.05;
+  color: var(--accent-ink);
+}
+.ap-facts {
+  margin-top: clamp(4rem, 8vw, 7rem);
+}
+.ap-facts dl {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.ap-facts dl > div {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.ap-facts dd {
+  margin: 0;
+  font-size: 1rem;
+}
+.ap-toolkit {
+  display: grid;
+  gap: 0.5rem;
+  color: var(--ink-2);
+  font-size: 0.92rem;
+}
+.ap-toolkit b {
+  font-weight: 500;
+  color: var(--ink);
+  margin-right: 0.5rem;
+}
+.ap-cta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  margin-top: clamp(4rem, 8vw, 7rem);
+}
+.ap-cta ul {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.ap-work {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr) 20px;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.05rem;
+  letter-spacing: -0.015em;
+  transition: padding var(--dur) var(--ease-out);
+}
+.ap-work .mono {
+  color: var(--slate);
+}
+.ap-work:hover {
+  padding-left: 10px;
+}
+
+@media (max-width: 900px) {
+  .ap-grid,
+  .ap-cta {
+    grid-template-columns: 1fr;
+  }
+  .ap-portrait {
+    max-width: 420px;
+  }
+  .ap-facts dl > div {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+}

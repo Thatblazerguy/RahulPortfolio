@@ -1,0 +1,116 @@
+/* ─────────────────────────────────────────────────────────────
+   RR · Design tokens — "Minimal Glass Technical"
+   Monochrome first. Electric blue is the signal; muted red is the rare detail.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  /* Surfaces — light architectural studio */
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --surface-2: #eceff3;
+  --surface-3: #e3e7ed;
+
+  /* Neutrals */
+  --accent-ink: #46536b; /* slate-blue used for editorial serif emphasis */
+  --slate: #68717d;
+  --muted: #8a93a0;
+
+  /* Type */
+  --ink: #111318;
+  --ink-2: #4b5462;
+
+  /* Accents */
+  --blue: #548bff;
+  --violet: #8b74d6;
+  --lime: #6f9a3c; /* deepened for contrast on light */
+  --red: #d85c5c;
+  --chrome: #c3cbd5;
+
+  /* Lines */
+  --line: rgb(26 29 35 / 0.09);
+  --line-strong: rgb(26 29 35 / 0.16);
+  --line-faint: rgb(26 29 35 / 0.05);
+
+  /* Glass */
+  --glass-fill: linear-gradient(180deg, rgb(255 255 255 / 0.74), rgb(255 255 255 / 0.52));
+  --glass-border: rgb(26 29 35 / 0.09);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 0 0 1px rgb(255 255 255 / 0.4);
+  --glass-shadow: 0 30px 80px -34px rgb(26 29 35 / 0.22);
+  --glass-blur: blur(18px) saturate(150%);
+
+  /* ── Typography ──────────────────────────────────────────
+     Three families, one job each:
+       --font-display    Nebula         hero + section headlines, chapter numerals,
+                                        the wheel's ring title. Never body copy.
+       --font-editorial  Orange Avenue  the name, a highlighted word, editorial subheads.
+                                        Regular only, used sparingly.
+       --font-sans       DM Sans        everything read or clicked: body, nav, buttons,
+                                        cards, metadata, tags.
+     Faces are declared in fonts.css. */
+  --font-sans: 'DM Sans Variable', 'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Nebula', 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: 'Orange Avenue', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-serif: var(--font-editorial); /* alias: `.serif` is the editorial accent */
+
+  /* DM Sans weights: the whole hierarchy runs on these four */
+  --fw-regular: 400; /* body, descriptions */
+  --fw-medium: 500; /* UI, buttons, labels, chips, h3 */
+  --fw-semibold: 600; /* card + item titles, figures */
+  --fw-bold: 700; /* badges, inline emphasis */
+
+  /* Nebula is unicase, extended, with a short cap height (0.49em). Its uppercase slots
+     carry the stylised forms (Λ for A, a slanted V, a 4-shaped Y); its lowercase slots
+     carry a conventional A and Y. Display type is set from the lowercase slots because
+     they read better; `--display-case: uppercase` switches to the stylised set.
+     Every Nebula size is multiplied by --display-optical, which keeps a headline at
+     the width the layout was drawn for. */
+  --display-case: lowercase;
+  --display-optical: 0.8;
+  --display-leading: 0.84;
+  --display-tracking: -0.005em;
+  --display-word-spacing: -0.12em; /* Nebula's space is drawn for single words; close it up in lines */
+
+  /* Tracking */
+  --tracking-tight: -0.018em; /* DM Sans titles at 1.5rem+ */
+  --tracking-snug: -0.01em; /* DM Sans titles, leads */
+  --tracking-ui: 0; /* buttons, nav, body */
+  --tracking-meta: 0.01em; /* labels, chips: small sizes open up a touch */
+
+  /* Leading */
+  --lh-body: 1.6;
+  --lh-snug: 1.4;
+  --lh-title: 1.1;
+  --lh-meta: 1.45;
+
+  /* Fluid type scale */
+  --fs-meta: 0.75rem; /* labels, chips, metadata */
+  --fs-micro: 0.6875rem; /* the smallest UI text: rail, cursor, badges */
+  --fs-mono: var(--fs-meta); /* legacy alias */
+  --fs-small: 0.8125rem;
+  --fs-body: clamp(0.95rem, 0.9rem + 0.2vw, 1.0625rem);
+  --fs-lead: clamp(1.05rem, 0.95rem + 0.45vw, 1.3rem);
+  --fs-h3: clamp(1.4rem, 1.1rem + 1.1vw, 2.1rem);
+  --fs-h2: clamp(2.3rem, 1.4rem + 4vw, 5.6rem);
+  --fs-display: clamp(2.7rem, 0.9rem + 7.4vw, 9.4rem);
+
+  /* Spacing + grid */
+  --gutter: clamp(1rem, 0.5rem + 2.4vw, 2.75rem);
+  --section-y: clamp(6rem, 4rem + 9vw, 13rem);
+  --max: 1520px;
+
+  /* Radii — restrained */
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 180ms;
+  --dur: 420ms;
+  --dur-slow: 900ms;
+
+  /* Per-page accent (case studies override this) */
+  --accent: var(--blue);
+}

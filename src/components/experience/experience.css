@@ -1,0 +1,264 @@
+/* ── Chapter 05 · Experience ──────────────────────────── */
+.xp {
+  position: relative;
+  z-index: 1;
+}
+.xp-head {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+.xp-idx {
+  color: var(--ink);
+}
+.xp-title {
+  font-size: calc(clamp(2.2rem, 1.2rem + 3.2vw, 4.6rem) * var(--display-optical));
+}
+
+.xp-card {
+  border-radius: var(--r-lg);
+  padding: clamp(1.25rem, 1rem + 1.4vw, 2.4rem);
+}
+.xp-org {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--line);
+}
+.xp-org-name {
+  margin: 0;
+  font-size: clamp(1.5rem, 1rem + 1.4vw, 2.3rem);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--lh-title);
+}
+.xp-org-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0.35rem 0 0;
+  color: var(--slate);
+  font-size: 0.9rem;
+}
+.xp-org-tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+}
+
+.xp-track {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 2rem);
+  margin: 1.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.xp-role {
+  position: relative;
+  padding: 1.1rem 1.1rem 1.2rem;
+  border-radius: var(--r-md);
+  border: 1px solid transparent;
+  transition:
+    background-color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    opacity var(--dur) var(--ease-out);
+  opacity: 0.62;
+}
+.xp-role[data-active] {
+  opacity: 1;
+  background: rgb(255 255 255 / 0.72);
+  border-color: var(--line);
+}
+.xp-node {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 18px;
+  margin-bottom: 0.9rem;
+}
+.xp-node::before {
+  content: '';
+  position: absolute;
+  left: 9px;
+  right: -2.2rem;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--chrome), rgb(84 139 255 / 0.5));
+}
+.xp-role:last-child .xp-node::before {
+  display: none;
+}
+.xp-node i {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--chrome);
+}
+.xp-role[data-current] .xp-node i {
+  border-color: var(--blue);
+  background: var(--blue);
+  box-shadow: 0 0 0 5px rgb(84 139 255 / 0.16);
+}
+.xp-step {
+  position: absolute;
+  right: -1.9rem;
+  width: 14px;
+  height: 14px;
+  color: var(--blue);
+  background: var(--bg);
+}
+.xp-dates {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+.xp-now {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgb(84 139 255 / 0.12);
+  color: #2f6bf0;
+}
+.xp-role-title {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.15rem, 0.9rem + 0.7vw, 1.5rem);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-snug);
+}
+.xp-notes {
+  display: grid;
+  gap: 6px;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.xp-notes li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.xp-notes li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 7px;
+  height: 1px;
+  background: var(--slate);
+}
+
+/* secondary: extracurricular leadership */
+.xp-lead {
+  margin-top: 1.25rem;
+  padding: 1.1rem 1.25rem 1.25rem;
+  border-radius: var(--r-md);
+  border: 1px dashed var(--line-strong);
+  background: rgb(255 255 255 / 0.35);
+}
+.xp-lead-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+.xp-lead-note {
+  color: var(--muted);
+}
+.xp-lead-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.xp-lead-org {
+  margin: 0;
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-snug);
+}
+.xp-lead-sub {
+  margin: 0.1rem 0 0;
+  font-size: 0.8rem;
+  color: var(--slate);
+}
+.xp-promo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin: 0.8rem 0 0;
+}
+.xp-promo svg {
+  width: 15px;
+  height: 15px;
+  color: var(--blue);
+}
+.xp-promo span {
+  display: grid;
+  font-size: 0.95rem;
+  font-weight: var(--fw-medium);
+}
+.xp-promo small {
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-meta);
+  color: var(--muted);
+}
+.xp-promo-from {
+  color: var(--slate);
+}
+.xp-lead-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.xp-lead-also {
+  margin: 0.6rem 0 0;
+  font-size: 0.78rem;
+  color: var(--slate);
+}
+
+@media (max-width: 860px) {
+  .xp-track {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .xp-role {
+    opacity: 1;
+    padding-left: 2.3rem;
+  }
+  .xp-node {
+    position: absolute;
+    left: 0.75rem;
+    top: 1.2rem;
+    bottom: -1.2rem;
+    height: auto;
+    align-items: flex-start;
+    margin: 0;
+  }
+  .xp-node::before {
+    left: 6px;
+    right: auto;
+    top: 14px;
+    bottom: 0;
+    width: 1px;
+    height: auto;
+  }
+  .xp-step {
+    display: none;
+  }
+  .xp-lead-grid {
+    grid-template-columns: 1fr;
+  }
+}

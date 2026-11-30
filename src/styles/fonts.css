@@ -1,0 +1,30 @@
+/* ─────────────────────────────────────────────────────────────
+   Font faces. Three families, each with one job (see tokens.css):
+     Nebula         display   self-hosted, /public/fonts
+     Orange Avenue  editorial self-hosted, /public/fonts (Regular only; never the Outline cut)
+     DM Sans        interface @fontsource-variable/dm-sans (wght + opsz axes), imported in main.tsx
+
+   Nebula and Orange Avenue each ship a single upright 400 face. `font-display: block`
+   keeps the short invisible period instead of flashing a fallback: a substituted
+   headline would show the wrong case (Nebula is drawn from its lowercase slots) and the
+   wrong width. Both files are preloaded in index.html, so the block is brief.
+   ───────────────────────────────────────────────────────────── */
+@font-face {
+  font-family: 'Nebula';
+  src:
+    url('/fonts/Nebula-Regular.woff2') format('woff2'),
+    url('/fonts/Nebula-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Orange Avenue';
+  src:
+    url('/fonts/OrangeAvenue-Regular.woff2') format('woff2'),
+    url('/fonts/OrangeAvenue-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}

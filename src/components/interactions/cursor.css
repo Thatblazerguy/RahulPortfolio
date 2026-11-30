@@ -1,0 +1,113 @@
+.cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms var(--ease-out);
+}
+.cursor-visible .cursor {
+  opacity: 1;
+}
+
+.cursor-dot,
+.cursor-ring,
+.cursor-spot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.cursor-dot::before {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--ink);
+  transition:
+    transform 260ms var(--ease-out),
+    opacity 200ms;
+}
+
+.cursor-ring::before {
+  content: '';
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 50%;
+  border: 1px solid rgb(26 29 35 / 0.32);
+  /* The ring grows by `scale`, never width/height/margin: those re-ran layout and
+     repainted on every frame of the 380ms grow. Border widths are divided by the
+     scale so the stroke stays a hairline. */
+  transition:
+    transform 380ms var(--ease-out),
+    border-width 380ms var(--ease-out),
+    background-color 380ms var(--ease-out),
+    border-color 380ms var(--ease-out),
+    opacity 200ms;
+}
+
+.cursor-spot::before {
+  content: '';
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  margin: -260px 0 0 -260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(76 131 247 / 0.06), transparent 62%);
+}
+
+.cursor-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-meta);
+  color: #fff;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 220ms var(--ease-out);
+}
+
+/* link: ring grows, dot hides */
+.cursor[data-state='link'] .cursor-ring::before {
+  transform: scale(1.53); /* 34 → 52px */
+  border-width: 0.66px;
+  border-color: rgb(26 29 35 / 0.55);
+}
+.cursor[data-state='link'] .cursor-dot::before {
+  transform: scale(0.4);
+}
+
+/* view: solid disc with label (projects / images) */
+.cursor[data-state='view'] .cursor-ring::before {
+  transform: scale(2.706); /* 34 → 92px */
+  background: rgb(26 29 35 / 0.92);
+  border-color: transparent;
+}
+.cursor[data-state='view'] .cursor-label {
+  opacity: 1;
+}
+.cursor[data-state='view'] .cursor-dot::before {
+  opacity: 0;
+}
+
+/* text: thin caret */
+.cursor[data-state='text'] .cursor-dot::before {
+  width: 2px;
+  height: 22px;
+  margin: -11px 0 0 -1px;
+  border-radius: 1px;
+}
+.cursor[data-state='text'] .cursor-ring::before {
+  opacity: 0;
+}
+
+.cursor-down .cursor-ring::before {
+  transform: scale(0.765); /* 34 → 26px */
+}
+

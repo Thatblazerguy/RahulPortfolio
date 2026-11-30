@@ -1,0 +1,259 @@
+.art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  isolation: isolate;
+}
+.art-label {
+  font-size: 0.66rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-meta);
+  color: var(--slate);
+}
+.art-dim {
+  color: var(--muted);
+}
+.art-note {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  font-size: 0.64rem;
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-meta);
+  color: rgb(105 117 134 / 0.8);
+}
+.art-note--dark {
+  color: var(--slate);
+}
+.art-skel {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgb(26 29 35 / 0.165), rgb(26 29 35 / 0.06));
+}
+
+/* ── Meeting Scribe ── */
+.art-scribe {
+  background:
+    radial-gradient(80% 70% at 30% 20%, rgb(139 116 214 / 0.16), transparent 60%),
+    radial-gradient(60% 60% at 90% 90%, rgb(76 131 247 / 0.1), transparent 60%),
+    linear-gradient(160deg, #ffffff, #eef0f5);
+  border: 1px solid var(--line);
+}
+.art-scribe .spk-a {
+  background: #8b74d6;
+}
+.art-scribe .spk-b {
+  background: #8a93a0;
+}
+.art-scribe .spk-c {
+  background: #4c83f7;
+}
+.art-panel {
+  position: absolute;
+  border-radius: var(--r-md);
+  padding: 14px 16px;
+}
+.art-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.art-scribe-audio {
+  left: 6%;
+  top: 9%;
+  width: 62%;
+}
+.art-wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 64px;
+  margin: 12px 0;
+}
+.art-wave i {
+  flex: 1;
+  height: calc(var(--h) * 100%);
+  border-radius: 2px;
+  opacity: 0.85;
+  transform-origin: center;
+  animation: wave 2.4s var(--ease-in-out) infinite;
+  animation-delay: var(--d);
+}
+.art-speakers {
+  justify-content: flex-start;
+  gap: 16px;
+  font-size: 0.68rem;
+  color: var(--ink-2);
+}
+.art-speakers b,
+.art-line-row b {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.art-scribe-transcript {
+  left: 6%;
+  top: 50%;
+  width: 46%;
+  display: grid;
+  gap: 10px;
+}
+.art-line-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.art-scribe-mom {
+  right: 5%;
+  top: 30%;
+  width: 40%;
+  display: grid;
+  gap: 12px;
+  box-shadow:
+    var(--glass-highlight),
+    0 30px 80px -20px rgb(26 29 35 / 0.225);
+}
+.art-mom-block {
+  display: grid;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.art-mom-h {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+.art-link {
+  font-size: 0.62rem;
+  font-weight: var(--fw-medium);
+  color: #6f58c4;
+  letter-spacing: var(--tracking-meta);
+}
+.art-scribe-glow {
+  position: absolute;
+  right: -10%;
+  top: -20%;
+  width: 60%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(146 120 220 / 0.25), transparent 65%);
+  filter: blur(20px);
+  z-index: -1;
+}
+
+/* ── TripWise (its own identity: monochrome, sharp, pill, iridescent) ── */
+.art-trip {
+  background: #f4f4f4;
+  border-radius: 0;
+}
+.art-trip-iri {
+  position: absolute;
+  inset: 0 45% 0 0;
+  background: conic-gradient(from 210deg at 60% 40%, #f6d5f7, #c7d7ff, #c9f3e6, #fbe8c8, #f6d5f7);
+  filter: saturate(1.1) contrast(1.02);
+  animation: spin-slow 40s linear infinite;
+  transform-origin: 60% 40%;
+  scale: 1.8;
+}
+.art-trip-sheet {
+  position: absolute;
+  right: 6%;
+  top: 10%;
+  bottom: 10%;
+  width: 52%;
+  background: #fff;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: #000;
+}
+.art-trip-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.art-trip-brand {
+  font-weight: var(--fw-semibold);
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
+}
+.art-trip-pill {
+  font-size: 0.62rem;
+  padding: 5px 10px;
+  border-radius: 75px;
+  background: #000;
+  color: #fff;
+}
+.art-trip-day {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-items: center;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #e2e2e2;
+}
+.art-trip-d {
+  font-size: 0.66rem;
+  color: #6d6d6d;
+}
+.art-trip-slots {
+  display: flex;
+  gap: 4px;
+}
+.art-trip-slot {
+  height: 22px;
+  background: #f0f0f0;
+  border: 1px solid #e2e2e2;
+}
+.art-trip-slot:nth-child(2) {
+  background: #181818;
+  border-color: #181818;
+}
+.art-trip-prices {
+  margin-top: auto;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.art-trip-tag {
+  font-size: 0.6rem;
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-meta);
+  padding: 4px 9px;
+  border-radius: 75px;
+  border: 1px solid #000;
+}
+.art-trip-tag--live {
+  background: #000;
+  color: #fff;
+}
+.art-trip-tag--estimated {
+  border-color: #6d6d6d;
+  color: #6d6d6d;
+}
+
+.art--large {
+  aspect-ratio: 16 / 9;
+}
+
+@media (max-width: 640px) {
+  .art-scribe-transcript {
+    display: none;
+  }
+  .art-scribe-audio {
+    width: 80%;
+  }
+  .art-scribe-mom {
+    top: auto;
+    bottom: 12%;
+    width: 60%;
+  }
+}

@@ -1,0 +1,410 @@
+/* ── /recruiter · plain, fast, printable ──────────────── */
+.rc {
+  position: relative;
+  z-index: 1;
+  padding-bottom: clamp(5rem, 8vw, 7rem);
+  background: var(--bg);
+}
+.rc-shell {
+  max-width: 1080px;
+}
+
+/* header */
+.rc-head {
+  padding-top: clamp(7rem, 14vh, 9rem);
+  padding-bottom: 2.5rem;
+}
+.rc-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.rc-mode-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+.rc-name {
+  margin: 1rem 0 0;
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  font-synthesis: none;
+  font-size: clamp(2.6rem, 1.8rem + 3.4vw, 4.6rem);
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+.rc-headline {
+  margin: 0.9rem 0 0;
+  max-width: 40rem;
+  font-size: var(--fs-lead);
+  color: var(--ink);
+  letter-spacing: var(--tracking-snug);
+}
+.rc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  margin: 0.6rem 0 0;
+  color: var(--slate);
+  font-size: 0.92rem;
+}
+.rc-meta span + span::before {
+  content: '·';
+  margin: 0 0.6em;
+}
+.rc-open {
+  display: inline-block;
+  margin: 1rem 0 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgb(84 139 255 / 0.1);
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+.rc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 1.75rem;
+}
+.rc-actions .btn {
+  --h: 44px;
+  padding: 0 18px;
+}
+.rc-print-contact {
+  display: none;
+}
+
+/* sections */
+.rc-section {
+  padding-top: 1.25rem;
+  margin-top: 2.75rem;
+  border-top: 1px solid var(--line-strong);
+}
+.rc-h {
+  margin: 0 0 1.25rem;
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-meta);
+  color: var(--slate);
+}
+
+/* wins */
+.rc-wins {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rc-win {
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 1.2rem 1.2rem;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.rc-win-value {
+  font-size: clamp(1.7rem, 1.3rem + 1.2vw, 2.3rem);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.rc-win-label {
+  margin-top: 0.3rem;
+  font-weight: var(--fw-semibold);
+  font-size: 0.95rem;
+}
+.rc-win-detail {
+  margin-top: 0.35rem;
+  color: var(--ink-2);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+/* experience */
+.rc-org {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+}
+.rc-roles {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rc-role {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.rc-role:last-child {
+  border-bottom: 0;
+}
+.rc-role-head,
+.rc-project-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+.rc-role h3,
+.rc-project h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-snug);
+}
+.rc-role-head .label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.rc-now {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-semibold);
+}
+.rc-role ul,
+.rc-bullets {
+  margin: 0.5rem 0 0;
+  padding-left: 1.1rem;
+  list-style: disc;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+}
+.rc-role li::marker,
+.rc-bullets li::marker {
+  color: var(--muted);
+}
+.rc-role li,
+.rc-bullets li {
+  margin-top: 0.25rem;
+  line-height: 1.5;
+}
+
+/* projects */
+.rc-projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rc-project {
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 1.2rem;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.rc-project:first-child {
+  grid-column: 1 / -1;
+}
+.rc-pitch {
+  margin: 0.4rem 0 0;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+.rc-proof {
+  margin: 0.6rem 0 0;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--blue);
+  color: var(--ink);
+  font-weight: var(--fw-medium);
+  font-size: 0.93rem;
+  line-height: 1.45;
+}
+.rc-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: auto 0 0;
+  padding-top: 0.9rem;
+  font-size: 0.88rem;
+  font-weight: var(--fw-medium);
+}
+.rc-private {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--slate);
+}
+
+/* lower columns */
+.rc-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1.5rem, 4vw, 3rem);
+}
+.rc-list {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rc-list li {
+  display: grid;
+  gap: 0.1rem;
+  color: var(--ink-2);
+  font-size: 0.93rem;
+}
+.rc-list b {
+  color: var(--ink);
+  font-size: 1rem;
+}
+.rc-skills {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+}
+.rc-skills div {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 1rem;
+  font-size: 0.93rem;
+}
+.rc-skills dt {
+  font-weight: var(--fw-semibold);
+}
+.rc-skills dd {
+  margin: 0;
+  color: var(--ink-2);
+}
+.rc-foot {
+  margin-top: 3rem;
+}
+
+@media (max-width: 760px) {
+  .rc-meta {
+    flex-direction: column;
+  }
+  .rc-meta span + span::before {
+    content: none;
+  }
+  .rc-wins {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rc-projects,
+  .rc-cols {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 440px) {
+  .rc-win {
+    padding: 0.9rem;
+  }
+  .rc-win-value {
+    font-size: 1.5rem;
+  }
+  .rc-actions .btn {
+    flex: 1 1 auto;
+  }
+  .rc-skills div {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+}
+
+/* ── Print: a clean summary on white ── */
+@media print {
+  @page {
+    margin: 12mm 14mm;
+  }
+  html,
+  body,
+  .rc {
+    background: #fff !important;
+  }
+  .topbar,
+  .dock-wrap,
+  .footer,
+  .grain,
+  .skip-link,
+  .cursor,
+  .rc-actions,
+  .rc-links,
+  .no-print {
+    display: none !important;
+  }
+  .rc {
+    padding: 0;
+    font-size: 10pt;
+  }
+  .rc-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .rc-head {
+    padding: 0 0 4mm;
+  }
+  .rc-name {
+    font-size: 26pt;
+    margin-top: 2mm;
+  }
+  .rc-headline {
+    font-size: 11pt;
+  }
+  .rc-print-contact {
+    display: block;
+    margin: 2mm 0 0;
+    font-size: 9pt;
+    color: var(--ink-2);
+  }
+  .rc-section {
+    margin-top: 4mm;
+    padding-top: 3mm;
+  }
+  .rc-h {
+    margin-bottom: 2.5mm;
+  }
+  .rc-wins {
+    gap: 2mm;
+  }
+  .rc-win,
+  .rc-project {
+    padding: 2.5mm 3mm;
+    break-inside: avoid;
+  }
+  .rc-win-value {
+    font-size: 15pt;
+  }
+  .rc-win-label,
+  .rc-win-detail,
+  .rc-pitch,
+  .rc-proof,
+  .rc-role li,
+  .rc-list li,
+  .rc-skills div,
+  .rc-bullets li {
+    font-size: 8.5pt;
+  }
+  .rc-role {
+    padding: 1.5mm 0;
+    break-inside: avoid;
+  }
+  .rc-role h3,
+  .rc-project h3 {
+    font-size: 10pt;
+  }
+  .rc-projects {
+    gap: 2mm;
+  }
+  .rc-cols {
+    break-inside: avoid;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

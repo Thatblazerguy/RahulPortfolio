@@ -1,0 +1,384 @@
+/* ── Chapter 03 · Journey ─────────────────────────────── */
+.journey {
+  position: relative;
+  z-index: 1;
+}
+.jr {
+  position: relative;
+  height: 145vh;
+  height: 145svh;
+}
+.jr--intro {
+  height: 125svh;
+}
+.jr--blr {
+  height: 160svh;
+}
+.jr-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+}
+
+.jr-intro {
+  max-width: 44rem;
+}
+.jr-idx {
+  color: var(--ink);
+}
+.jr-headline {
+  margin-top: 1.2rem;
+  font-size: calc(clamp(2.3rem, 1.2rem + 3.8vw, 5.2rem) * var(--display-optical));
+}
+.jr-headline .serif {
+  text-transform: none;
+  color: var(--accent-ink);
+}
+
+.jr-card {
+  width: min(31rem, 42vw);
+  padding: clamp(1.4rem, 1rem + 1.2vw, 2.2rem);
+  border-radius: var(--r-lg);
+}
+.jr-card--wide {
+  width: min(36rem, 46vw);
+}
+
+.jr-tag {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 1rem;
+}
+.jr-tag-n {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: var(--fw-semibold);
+}
+.jr-title {
+  margin: 0;
+  font-size: clamp(1.6rem, 1rem + 1.8vw, 2.6rem);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.06;
+}
+.jr-arrow {
+  color: var(--blue);
+}
+.jr-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0.7rem 0 0;
+  color: var(--slate);
+  font-size: 0.9rem;
+}
+.jr-meta span + span::before {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 1px;
+  margin-right: 18px;
+  vertical-align: middle;
+  background: var(--line-strong);
+}
+
+/* academic results — visually prominent */
+.jr-results {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 1.4rem;
+}
+.jr-result {
+  display: grid;
+  gap: 4px;
+  padding: 1rem 1.1rem;
+  border-radius: var(--r-md);
+  background: rgb(255 255 255 / 0.72);
+  border: 1px solid var(--line);
+}
+.jr-result-v {
+  font-size: clamp(2.4rem, 1.6rem + 2.4vw, 3.6rem);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.jr-result-v small,
+.jr-mile-v small {
+  font-size: 0.42em;
+  margin-left: 3px;
+  letter-spacing: 0;
+  color: var(--slate);
+}
+.jr-sub {
+  margin: 1.3rem 0 0.6rem;
+}
+.jr-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.jr-chips .chip {
+  background: rgb(255 255 255 / 0.6);
+}
+
+.jr-line {
+  margin: 1.2rem 0 0;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+}
+
+/* route strip */
+.jr-route {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  margin-top: 1.4rem;
+  padding: 1rem 1.1rem;
+  border-radius: var(--r-md);
+  background: rgb(255 255 255 / 0.72);
+  border: 1px solid var(--line);
+}
+.jr-route-end {
+  display: grid;
+  gap: 2px;
+}
+.jr-route-end--r {
+  text-align: right;
+}
+.jr-route-end .label {
+  font-size: var(--fs-micro);
+}
+/* airport codes: a Nebula label, sized to read like the old mono code */
+.jr-code {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-synthesis: none;
+  text-transform: var(--display-case);
+  font-size: 1.55rem;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+}
+.jr-route-track {
+  position: relative;
+  height: 2px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(90deg, var(--chrome) 0 6px, transparent 6px 10px);
+}
+.jr-route-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--blue);
+  border-radius: 2px;
+}
+.jr-route-dot {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--blue);
+  box-shadow: 0 0 0 5px rgb(84 139 255 / 0.15);
+}
+
+/* school ↔ university comparison */
+.jr-milestones {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.25fr;
+  gap: 10px;
+  margin-top: 1.4rem;
+}
+.jr-mile {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 0.9rem 1rem;
+  border-radius: var(--r-md);
+  background: rgb(255 255 255 / 0.72);
+  border: 1px solid var(--line);
+}
+.jr-mile--accent {
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.95), rgb(232 240 255 / 0.9));
+  border-color: rgb(84 139 255 / 0.35);
+}
+.jr-mile-v {
+  font-size: clamp(1.7rem, 1.2rem + 1.4vw, 2.5rem);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.028em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.jr-mile--accent .jr-mile-v {
+  font-size: clamp(2.1rem, 1.4rem + 2vw, 3.2rem);
+}
+.jr-mile-bar {
+  height: 3px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+.jr-mile-bar i {
+  display: block;
+  height: 100%;
+  background: var(--chrome);
+}
+.jr-mile--accent .jr-mile-bar i {
+  background: var(--blue);
+}
+.jr-mile-note {
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-medium);
+  color: #2f6bf0;
+}
+
+/* ── Journey globe: pinned beside stages 01–03 ─────────── */
+.jr-stages {
+  position: relative;
+}
+/* first in the DOM, so the stage cards paint over it where they meet */
+.jr-globe-track {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* zoomed in, off-screen markers sit far outside the frame; without this, phones widen the page to fit them.
+     clip (unlike hidden) is not a scroll container, so the sticky globe inside still pins */
+  overflow: clip;
+}
+.jr-globe-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+/* clear of the fixed chapter rail (shown above 860px) */
+@media (min-width: 861px) {
+  .jr-globe-sticky {
+    padding-right: 7.5rem;
+  }
+}
+.jr-globe {
+  pointer-events: auto;
+  /* square stage: as wide as the space beside the cards allows, and short enough to leave room for the caption */
+  width: min(860px, 50vw, 76svh);
+  animation: jr-globe-in 1.2s var(--ease-out) both;
+}
+/* zoomed in, the globe overflows its square frame: fade the frame out in a circle instead of a box edge */
+.jr-globe [data-slot='geo-globe'] {
+  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+}
+@keyframes jr-globe-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+}
+.jr-globe-cap {
+  margin: 0.4rem 0 0;
+  text-align: center;
+  color: var(--muted);
+}
+.jr-globe-cap span {
+  display: inline-block;
+  animation: jr-cap-in 0.5s var(--ease-out) both;
+}
+@keyframes jr-cap-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(2px);
+  }
+}
+/* the stage shells span the viewport; only their cards take the pointer, so the globe stays draggable */
+.jr-stages .jr-sticky {
+  pointer-events: none;
+}
+.jr-stages .jr-sticky > * {
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .jr-globe,
+  .jr-globe-cap span {
+    animation: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .jr-card,
+  .jr-card--wide {
+    width: min(30rem, 50vw);
+  }
+  .jr-milestones {
+    grid-template-columns: 1fr 1fr;
+  }
+  .jr-mile--accent {
+    grid-column: 1 / -1;
+  }
+  .jr-globe {
+    width: min(560px, 42vw, 72svh);
+  }
+}
+
+@media (max-width: 719px) {
+  .jr {
+    height: 130svh;
+  }
+  .jr--intro {
+    height: 115svh;
+  }
+  .jr-sticky {
+    align-items: flex-end;
+    padding-bottom: 84px;
+  }
+  .jr--intro .jr-sticky {
+    padding-bottom: 110px;
+  }
+  .jr-card,
+  .jr-card--wide {
+    width: 100%;
+    padding: 1.1rem;
+  }
+  .jr-headline {
+    font-size: calc(clamp(2rem, 9.6vw, 2.8rem) * var(--display-optical));
+  }
+  .jr-result-v {
+    font-size: 2.2rem;
+  }
+  .jr-route-end .label {
+    display: none;
+  }
+  /* phones: the globe sits above the card, which rides the bottom of the screen */
+  .jr-globe-sticky {
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 64px;
+  }
+  .jr-globe {
+    width: min(100%, 42svh);
+  }
+  /* the globe already spans the screen, so its sides are the screen edges: fade only top and bottom,
+     which keeps labels near the sides (Dubai at stage 03) readable */
+  .jr-globe [data-slot='geo-globe'] {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+  }
+  .jr-globe-cap {
+    display: none;
+  }
+}

@@ -1,0 +1,150 @@
+/* ── Chapter 04 · Toolkit, awards, certifications ─────── */
+.tk {
+  position: relative;
+  z-index: 1;
+  /* the stack console's drifting colour blobs may pass the viewport edge; never let them widen the page */
+  overflow-x: clip;
+}
+.tk-head {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+.tk-idx {
+  color: var(--ink);
+}
+.tk-title {
+  font-size: calc(clamp(2.2rem, 1.2rem + 3.2vw, 4.6rem) * var(--display-optical));
+}
+
+.tk-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 3.5rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+.tk-folio {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+}
+.tk-sub {
+  margin: 0 0 0.9rem;
+}
+
+/* The folder sits on its own small stage; the files rise into its headroom. */
+.tk-folder-stage {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  /* the open fan rises ~60px above the folder's own headroom */
+  padding: 3.75rem 0 1.5rem;
+}
+.tk-folder-hint {
+  color: var(--muted);
+  font-size: var(--fs-micro);
+}
+.tk-hint-touch {
+  display: none;
+}
+@media (hover: none) {
+  .tk-hint-fine {
+    display: none;
+  }
+  .tk-hint-touch {
+    display: inline;
+  }
+}
+
+/* Ledger: the same items as plain, scannable rows. */
+.tk-ledger {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.tk-row {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  transition: background-color var(--dur) var(--ease-out);
+}
+.tk-row,
+.tk-row-link {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 14px;
+  padding: 0.95rem 0.25rem;
+}
+.tk-row:has(.tk-row-link) {
+  display: block;
+  padding: 0;
+}
+.tk-row::before {
+  content: '';
+  position: absolute;
+  left: -0.75rem;
+  top: 0.9rem;
+  bottom: 0.9rem;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--blue);
+  transform: scaleY(0);
+  transition: transform var(--dur) var(--ease-out);
+}
+.tk-row.is-active {
+  background: rgb(255 255 255 / 0.55);
+}
+.tk-row.is-active::before {
+  transform: scaleY(1);
+}
+.tk-row-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgb(84 139 255 / 0.1);
+  color: #2f6bf0;
+}
+.tk-row-icon svg {
+  width: 15px;
+  height: 15px;
+}
+.tk-row--adhikshana .tk-row-icon {
+  background: rgb(216 92 92 / 0.1);
+  color: var(--red);
+}
+.tk-row-body {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.tk-row-kind {
+  color: #2f6bf0;
+}
+.tk-row--adhikshana .tk-row-kind {
+  color: #c24e4e;
+}
+.tk-row-meta {
+  color: var(--muted);
+}
+.tk-row-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-snug);
+  line-height: 1.25;
+}
+.tk-row-detail {
+  margin: 0.1rem 0 0;
+  font-size: 0.86rem;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+@media (max-width: 1000px) {
+  .tk-split {
+    grid-template-columns: 1fr;
+  }
+}

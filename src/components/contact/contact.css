@@ -1,0 +1,86 @@
+/* ── Closing · Contact ────────────────────────────────── */
+.ct {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-block: 7rem 6rem;
+}
+.ct-shell {
+  display: flex;
+}
+.ct-card {
+  --mx: 30%;
+  --my: 20%;
+  position: relative;
+  overflow: hidden;
+  width: min(44rem, 100%);
+  padding: clamp(1.5rem, 1rem + 2.4vw, 3.2rem);
+  border-radius: calc(var(--r-lg) + 6px);
+}
+.ct-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(420px circle at var(--mx) var(--my), rgb(255 255 255 / 0.85), transparent 60%),
+    linear-gradient(115deg, transparent 40%, rgb(84 139 255 / 0.07) 50%, transparent 60%);
+  mix-blend-mode: soft-light;
+  transition: background-position var(--dur) var(--ease-out);
+}
+.ct-card > *:not(.ct-sheen) {
+  position: relative;
+}
+.ct-title {
+  margin: 1rem 0 0;
+  font-size: calc(clamp(2.4rem, 1rem + 5vw, 5.6rem) * var(--display-optical));
+}
+.ct-title .serif {
+  color: var(--accent-ink);
+}
+.ct-body {
+  margin-top: clamp(1.5rem, 3vw, 2.4rem);
+}
+.ct-email-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+.ct-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(1.05rem, 0.8rem + 1.1vw, 1.6rem);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-snug);
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 4px;
+  word-break: break-all;
+}
+.ct-email svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: var(--blue);
+}
+.ct-email:hover {
+  border-color: var(--ink);
+}
+.ct-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 1.4rem;
+}
+.ct-place {
+  margin: 1.8rem 0 0;
+}
+@media (max-width: 719px) {
+  .ct {
+    align-items: flex-end;
+    padding-block: 5rem 7rem;
+  }
+}
