@@ -206,3 +206,45 @@
     margin-left: 0;
   }
 }
+
+/* Phones: a single, unpinned screen. Objects sit in the top third (config.ts phone
+   preset); the copy owns the lower half; the CTA clears the tab bar. */
+@media (max-width: 719px) {
+  .hero {
+    height: 100vh;
+    height: 100svh;
+    min-height: 600px;
+  }
+  .hero-stage {
+    position: relative;
+    height: 100%;
+  }
+  .hero-inner {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+  .hero-name {
+    font-size: 1.35rem;
+    margin-bottom: 0.6rem;
+  }
+  .hero-meta {
+    margin-bottom: 1.1rem;
+  }
+  .hero-foot {
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+  }
+  .hero-copy p {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .hero-actions {
+    gap: 10px;
+  }
+  .hero-actions .btn {
+    --h: 48px;
+  }
+  .hero-rail,
+  .hero-progress {
+    display: none;
+  }
+}

@@ -1,0 +1,195 @@
+/* ── Chapter 03 on phones (ProjectsMobile.tsx) ─────────────────────────────
+   One column, no cards stacked on cards: type, one object, one screenshot, a
+   short list and the links. Hairlines separate the projects. */
+.mp {
+  position: relative;
+  z-index: 1;
+  padding: 4.5rem 0 3rem;
+}
+.mp .shell {
+  padding-inline: 20px;
+}
+.mp-head {
+  margin-bottom: 2.5rem;
+}
+.mp-head .label {
+  margin: 0 0 0.9rem;
+}
+.mp-heading {
+  font-size: calc(2.35rem * var(--display-optical));
+}
+
+.mp-item {
+  display: grid;
+  gap: 0;
+  padding: 2.25rem 0 2.75rem;
+  border-top: 1px solid var(--line);
+}
+.mp-meta {
+  margin: 0 0 0.75rem;
+  color: var(--slate);
+}
+.mp-meta .chapter-n {
+  color: var(--ink);
+}
+.mp-title {
+  margin: 0;
+  font-size: 1.875rem;
+  font-weight: var(--fw-medium);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.mp-desc {
+  margin: 0.75rem 0 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+/* the object: no frame, just the model on the page with a soft floor shadow */
+.mp-object {
+  position: relative;
+  height: clamp(190px, 54vw, 240px);
+  margin: 1.25rem -20px 0.5rem;
+}
+.mp-poster,
+.mp-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.mp-poster {
+  object-fit: contain;
+  transition: opacity 400ms var(--ease-out);
+}
+.mp-object[data-ready='true'] .mp-poster {
+  opacity: 0;
+}
+.mp-canvas {
+  touch-action: pan-y;
+  opacity: 0;
+  transition: opacity 400ms var(--ease-out);
+}
+.mp-object[data-ready='true'] .mp-canvas {
+  opacity: 1;
+}
+/* only once the live object is there to turn */
+.mp-object:not([data-ready='true']) .mp-object-hint {
+  display: none;
+}
+.mp-object-hint {
+  position: absolute;
+  right: 20px;
+  bottom: 2px;
+  font-size: 0.6875rem;
+  letter-spacing: 0.02em;
+  color: rgb(26 29 35 / 0.36);
+  pointer-events: none;
+}
+
+.mp-shot {
+  margin: 1rem 0 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--surface-2, #e9ecf1);
+  box-shadow:
+    0 0 0 1px rgb(26 29 35 / 0.08),
+    0 18px 40px -26px rgb(26 29 35 / 0.45);
+}
+.mp-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.mp-detail {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+.mp-facts {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mp-facts li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.mp-facts li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 8px;
+  height: 1px;
+  background: var(--blue);
+}
+.mp-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+}
+.mp-stat-v {
+  font-size: 1.5rem;
+  font-weight: var(--fw-medium);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.mp-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+.mp-links .btn {
+  --h: 48px;
+}
+.mp-item--build .mp-links {
+  margin-top: 1.25rem;
+}
+.mp-textlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  font-size: 0.875rem;
+  font-weight: var(--fw-medium);
+  color: var(--ink);
+}
+.mp-textlink svg,
+.mp-private svg {
+  width: 14px;
+  height: 14px;
+}
+.mp-private {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-basis: 100%;
+  font-size: 0.8125rem;
+  color: var(--slate);
+}
+
+.mp-sub {
+  margin: 1rem 0 0;
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+}
+.mp-sub + .mp-item {
+  border-top: 0;
+  padding-top: 1.25rem;
+}

@@ -1,6 +1,7 @@
 import { Component, Suspense, lazy, useEffect, useRef, useState, type ReactNode } from 'react';
 import { hasWebGL } from '../../lib/quality';
 import { sceneStore } from '../../lib/sceneStore';
+import { PHONE_QUERY } from '../../hooks/useIsPhone';
 import type { PersonalGlassInstallationProps } from '../../scenes/personal/PersonalGlassInstallation';
 import './scene-layer.css';
 
@@ -35,10 +36,14 @@ export function PersonalSceneLayer({
   // Without WebGL the poster is the installation: let it step back in reading sections too.
   useEffect(() => {
     if (ok !== false || variant !== 'fixed') return;
+    const phone = window.matchMedia(PHONE_QUERY);
     const onScroll = () => {
       const st = sceneStore.stage;
-      // hero → full; exhibition / journey / toolkit → faint; contact finale → back
-      const o = st <= 1.2 ? 1 : st >= 10.6 ? 0.9 : st >= 2.2 ? 0.2 : 1 - (st - 1.2) * 0.8;
+      // hero → full; exhibition / journey / toolkit → faint; contact finale → back.
+      // Phones: the installation is hero-only, so the poster leaves with the hero.
+      const o = phone.matches
+        ? Math.max(0, Math.min(1, 1 - (st - 1.2) / 0.8))
+        : st <= 1.2 ? 1 : st >= 10.6 ? 0.9 : st >= 2.2 ? 0.2 : 1 - (st - 1.2) * 0.8;
       if (posterRef.current) posterRef.current.style.opacity = String(o);
     };
     window.addEventListener('scroll', onScroll, { passive: true });

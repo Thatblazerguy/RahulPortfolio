@@ -6,6 +6,7 @@ import { Cursor } from './components/interactions/Cursor';
 import { Footer } from './components/footer/Footer';
 import { useReducedMotion } from './hooks/useReducedMotion';
 import Home from './pages/Home';
+import { scrollToId } from './lib/scroll';
 
 const About = lazy(() => import('./pages/About'));
 const Recruiter = lazy(() => import('./pages/Recruiter'));
@@ -18,7 +19,7 @@ function ScrollManager() {
   useEffect(() => {
     if (hash) {
       const id = hash.slice(1);
-      const t = setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }), 80);
+      const t = setTimeout(() => scrollToId(id, { instant: true }), 80);
       return () => clearTimeout(t);
     }
     window.scrollTo(0, 0);

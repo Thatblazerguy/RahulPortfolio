@@ -111,8 +111,9 @@ function drawSheet(kind: Sheet['kind'], w: number, h: number) {
   });
 }
 
-/** Studio condenser microphone: grille cage, blue band, ceramic body, chrome shock mount. */
-function Microphone() {
+/** Studio condenser microphone: grille cage, blue band, ceramic body, chrome shock mount.
+    `lite` (phone project list): half the grille wires and coarser curves. */
+export function Microphone({ lite = false }: { lite?: boolean }) {
   const parts = useMemo(() => {
     const mats = {
       grilleCore: new THREE.MeshStandardMaterial({ color: '#8E97A3', metalness: 0.85, roughness: 0.5 }),
@@ -131,7 +132,7 @@ function Microphone() {
       const y = -L / 2 - R + t * (L + 2 * R);
       const dy = Math.max(0, Math.abs(y) - L / 2);
       const r = Math.sqrt(Math.max(0.0001, R * R - dy * dy)) * 1.02;
-      if (r > 0.05) ringY.push({ y, r });
+      if (r > 0.05 && (!lite || i % 2 === 0)) ringY.push({ y, r });
     }
     const ring = new THREE.TorusGeometry(1, 0.0075, 6, 48).rotateX(Math.PI / 2);
     rings.push(ring);
@@ -160,9 +161,10 @@ function Microphone() {
       stem: new THREE.CylinderGeometry(0.035, 0.035, 0.7, 12),
     };
     return { mats, geos, ringY, R, L };
-  }, []);
+  }, [lite]);
   useDispose(useMemo(() => [...Object.values(parts.mats), ...Object.values(parts.geos)], [parts]));
   const { mats, geos, ringY, R, L } = parts;
+  const meridians = lite ? 12 : 24;
   const headY = 0.62;
   return (
     <group>
@@ -171,8 +173,8 @@ function Microphone() {
         {ringY.map(({ y, r }, i) => (
           <mesh key={i} geometry={geos.ring} material={mats.wire} position={[0, y, 0]} scale={[r, 1, r]} />
         ))}
-        {Array.from({ length: 24 }, (_, i) => (
-          <mesh key={i} geometry={geos.meridian} material={mats.wire} rotation={[0, (i / 24) * Math.PI * 2, 0]} />
+        {Array.from({ length: meridians }, (_, i) => (
+          <mesh key={i} geometry={geos.meridian} material={mats.wire} rotation={[0, (i / meridians) * Math.PI * 2, 0]} />
         ))}
         <mesh geometry={geos.band} material={mats.blue} position={[0, -L / 2 - R * 0.5, 0]} />
       </group>

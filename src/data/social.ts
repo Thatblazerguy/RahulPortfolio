@@ -13,18 +13,20 @@ export type NavItem = { id: string; label: string; hash?: string; to?: string };
 
 export const navItems: NavItem[] = [
   { id: 'home', label: 'Home', hash: 'top' },
-  { id: 'about', label: 'About', to: '/about' },
+  // chapter 02 on the landing page; the full story lives at /about, linked from there
+  { id: 'about', label: 'About', hash: 'about' },
   { id: 'projects', label: 'Projects', hash: 'projects' },
   { id: 'journey', label: 'Journey', hash: 'journey' },
   { id: 'experience', label: 'Experience', hash: 'experience' },
   { id: 'contact', label: 'Contact', hash: 'contact' },
 ];
 
-/** The five chapters, for the progress rail. */
+/** The six chapters, for the progress rail. */
 export const chapters = [
   { n: '01', label: 'Introduction', hash: 'top' },
-  { n: '02', label: 'Projects', hash: 'projects' },
-  { n: '03', label: 'Journey', hash: 'journey' },
-  { n: '04', label: 'Toolkit', hash: 'toolkit' },
-  { n: '05', label: 'Experience', hash: 'experience' },
+  { n: '02', label: 'About', hash: 'about' },
+  { n: '03', label: 'Projects', hash: 'projects' },
+  { n: '04', label: 'Journey', hash: 'journey' },
+  { n: '05', label: 'Toolkit', hash: 'toolkit' },
+  { n: '06', label: 'Experience', hash: 'experience' },
 ] as const;

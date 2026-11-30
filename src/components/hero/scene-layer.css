@@ -29,6 +29,14 @@
 .pgi[data-ready='true'] .pgi-canvas {
   opacity: 1;
 }
+/* long nav jumps (lib/scroll.ts): out quickly on the way, back once the scene has landed */
+html[data-nav-jump='out'] .pgi[data-ready='true'] .pgi-canvas {
+  opacity: 0;
+  transition: opacity 180ms var(--ease-out);
+}
+html[data-nav-jump='in'] .pgi[data-ready='true'] .pgi-canvas {
+  transition: opacity 420ms var(--ease-out);
+}
 
 
 .pgi--contained {

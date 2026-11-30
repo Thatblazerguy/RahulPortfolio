@@ -12,6 +12,19 @@ export const certifications: Certification[] = [
     title: 'SnowPro Associate: Platform Certification',
     url: 'https://achieve.snowflake.com/36e3f7b7-9b71-4fc7-8a05-0d45132adef1',
   },
+  // Cisco: completed 2026-11-09 (cert IDs 351ad0f9…, ac38a6ea…). Linked to the certificate PDFs in public/certificates/.
+  {
+    id: 'cisco-pt-exploring',
+    issuer: 'Cisco Networking Academy',
+    title: 'Exploring Networking with Cisco Packet Tracer',
+    url: '/certificates/cisco-exploring-networking-packet-tracer.pdf',
+  },
+  {
+    id: 'cisco-pt-start',
+    issuer: 'Cisco Networking Academy',
+    title: 'Getting Started with Cisco Packet Tracer',
+    url: '/certificates/cisco-getting-started-packet-tracer.pdf',
+  },
   { id: 'nptel-dbms', issuer: 'NPTEL', title: 'Database Systems' },
   { id: 'nptel-dms', issuer: 'NPTEL', title: 'Discrete Mathematical Structures' },
 ];

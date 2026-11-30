@@ -117,7 +117,9 @@ function StageTag({ n, title }: { n: string; title: string }) {
 function RouteStrip() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 90%', 'start 25%'] });
-  const x = useTransform(scrollYProgress, (v) => `${Math.min(1, Math.max(0, v)) * 100}%`);
+  // Transforms, not width/left: the strip moves on every scroll frame and must not trigger layout.
+  const fill = useTransform(scrollYProgress, (v) => Math.min(1, Math.max(0, v)));
+  const x = useTransform(fill, (v) => `${v * 100}%`);
   return (
     <div ref={ref} className="jr-route" aria-hidden>
       <div className="jr-route-end">
@@ -125,8 +127,10 @@ function RouteStrip() {
         <span className="label">{places.dubai.coords}</span>
       </div>
       <div className="jr-route-track">
-        <motion.i className="jr-route-fill" style={{ width: x }} />
-        <motion.b className="jr-route-dot" style={{ left: x }} />
+        <motion.i className="jr-route-fill" style={{ scaleX: fill }} />
+        <motion.span className="jr-route-runner" style={{ x }}>
+          <b className="jr-route-dot" />
+        </motion.span>
       </div>
       <div className="jr-route-end jr-route-end--r">
         <span className="jr-code">BLR</span>
@@ -154,7 +158,7 @@ function Milestone({ label, value, unit, max, accent, note }: { label: string; v
   );
 }
 
-/** Chapter 03. A short cinematic timeline, UAE → Bengaluru, beside a dotted globe that flies the route. */
+/** Chapter 04. A short cinematic timeline, UAE → Bengaluru, beside a dotted globe that flies the route. */
 export function Journey() {
   const stagesRef = useRef<HTMLDivElement>(null);
   const stage = useGlobeStage(stagesRef);
@@ -165,7 +169,7 @@ export function Journey() {
         <div className="jr-sticky shell">
           <div className="jr-intro">
             <p className="label">
-              <span className="jr-idx chapter-n">03</span> / My journey
+              <span className="jr-idx chapter-n">04</span> / My journey
             </p>
             <RevealLines as="h2" className="h2 jr-headline balance" lines={journeyHeadline.map((l, i) => (i === 2 ? <span key={l} className="serif">{l}</span> : <span key={l}>{l}</span>))} />
             <span id="journey-title" className="sr-only">

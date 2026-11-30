@@ -94,6 +94,8 @@ const DRAG_UNITS = 420;
 const SETTLE = 140;
 /** Fraction of the remaining distance closed each frame. 1 = no smoothing. */
 const EASE = 0.12;
+/** Dispatched on window when the page jumps (lib/sceneStore.ts `snapScene`). */
+export const SNAP_EVENT = "portfolio:snap";
 
 const clamp = (v: number, lo: number, hi: number) =>
   Math.min(hi, Math.max(lo, v));
@@ -156,6 +158,7 @@ export function WorksWheel({
   // The wheel's position, and where it is heading. Only `active` is state -
   // everything else is written to the DOM, so turning the wheel is not a render.
   const turn = React.useRef(0);
+  const wake = React.useRef<() => void>(() => {});
   const target = React.useRef(0);
   const [active, setActive] = React.useState(0);
   const [stage, setStage] = React.useState<Stage>({ w: 0, h: 0 });
@@ -217,10 +220,13 @@ export function WorksWheel({
   React.useEffect(() => {
     if (!stage.h) return;
     let frame = 0;
+    let still = 0;
     const { ringR, ringScale, drumR, bow } = metrics;
 
+    // The loop sleeps once the drum has settled (one more pass writes the final
+    // state) and `to()` wakes it, so a resting wheel costs nothing per frame.
     const draw = () => {
-      frame = requestAnimationFrame(draw);
+      frame = 0;
       const gap = target.current - turn.current;
       if (Math.abs(gap) < 0.0005) turn.current = target.current;
       else turn.current += gap * (reduced ? 1 : EASE);
@@ -269,15 +275,34 @@ export function WorksWheel({
       if (titleRef.current) titleRef.current.style.opacity = String(m);
       const near = clamp(Math.round(pos), 0, last);
       setActive((prev) => (prev === near ? prev : near));
+
+      still = turn.current === target.current ? still + 1 : 0;
+      if (still < 2) frame = requestAnimationFrame(draw);
     };
 
+    wake.current = () => {
+      still = 0;
+      if (!frame) frame = requestAnimationFrame(draw);
+    };
+    // A page-level jump (a nav link landing) means the wheel should already be where
+    // it was sent, not still gliding there: settle it on the spot.
+    const snap = () => {
+      turn.current = target.current;
+      wake.current();
+    };
+    window.addEventListener(SNAP_EVENT, snap);
     frame = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener(SNAP_EVENT, snap);
+      wake.current = () => {};
+    };
   }, [metrics, stage.h, count, last, reduced, isControlled]);
 
   const to = React.useCallback(
     (next: number) => {
       target.current = clamp(next, 0, last + 1);
+      wake.current();
     },
     [last],
   );

@@ -35,3 +35,10 @@
     padding-bottom: 1.4rem;
   }
 }
+/* touch: no blur on a scrolling surface (see global.css) */
+@media (hover: none) and (pointer: coarse) {
+  .footer {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

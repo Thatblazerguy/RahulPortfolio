@@ -7,6 +7,7 @@ import { socials } from '../../data/social';
 import { Magnetic } from '../interactions/Magnetic';
 import { RevealLines, Reveal } from '../interactions/Reveal';
 import { scrollToId } from '../../lib/scroll';
+import { useIsPhone } from '../../hooks/useIsPhone';
 import './hero.css';
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
@@ -19,11 +20,15 @@ const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
+  // Phones: one screen, no pin. The copy simply scrolls away (fading it over the
+  // glass left ghost copies of the headline), and the scene steps back as it leaves.
+  const phone = useIsPhone();
+  const still = reduce || phone;
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
 
   // Function transforms keep these on the JS path (native ScrollTimeline mis-maps sticky ranges).
-  const copyY = useTransform(scrollYProgress, (v) => (reduce ? 0 : -90 * v));
-  const copyOpacity = useTransform(scrollYProgress, (v) => (reduce ? 1 : 1 - clamp01((v - 0.5) / 0.3)));
+  const copyY = useTransform(scrollYProgress, (v) => (still ? 0 : -90 * v));
+  const copyOpacity = useTransform(scrollYProgress, (v) => (still ? 1 : 1 - clamp01((v - 0.5) / 0.3)));
   const hintOpacity = useTransform(scrollYProgress, (v) => 1 - clamp01(v / 0.12));
   const progress = useTransform(scrollYProgress, (v) => `${v * 100}%`);
 
@@ -31,7 +36,15 @@ export function Hero() {
   const li = socials.find((s) => s.id === 'linkedin')!;
 
   return (
-    <section id="top" ref={ref} className="hero" data-stage="1" data-stage-mode="pin" aria-labelledby="hero-title">
+    <section
+      id="top"
+      ref={ref}
+      className="hero"
+      data-stage="1"
+      data-stage-mode={phone ? 'leave' : 'pin'}
+      data-stage-span={phone ? 2 : undefined}
+      aria-labelledby="hero-title"
+    >
       <div className="hero-stage">
         <motion.div className="hero-scrim" style={{ opacity: copyOpacity }} aria-hidden />
 

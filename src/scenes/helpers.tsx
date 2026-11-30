@@ -28,6 +28,12 @@ export function AdaptiveDpr({ onDecline }: { onDecline: () => void }) {
   useFrame((_, dt) => {
     const a = acc.current;
     if (a.done) return;
+    // A long gap means the loop was asleep (idle canvas, hidden tab), not a slow frame.
+    if (dt > 0.25) {
+      a.t = 0;
+      a.frames = 0;
+      return;
+    }
     if (a.warm < 3) {
       a.warm += dt; // ignore start-up frames (shader compile, image decode)
       return;

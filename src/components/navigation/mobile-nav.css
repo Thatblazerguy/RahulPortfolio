@@ -1,0 +1,297 @@
+/* ── Phone navigation (≤719px; MobileNav.tsx) ─────────────────────────────── */
+
+/* Bottom tab bar: a compact glass capsule (Home, About, Projects, Journey) with a dark lens
+   on the current chapter, and Contact on its own accent circle, as on the desktop
+   SideNav. Minimised while reading down: the capsule's clip closes in around the lens
+   and Contact slides over to meet it. Transform, clip-path and opacity only; the
+   springs (--mt-spring, --mt-jelly) are CSS linear() curves set inline. */
+.mtab {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transform: translateX(-50%);
+}
+
+.mtab-capsule {
+  /* the shadow is a filter on this outer layer, so it follows the inner clip as the
+     capsule closes (clip-path would cut off a shadow drawn on the clipped layer) */
+  filter: drop-shadow(0 10px 16px rgb(26 29 35 / 0.16));
+  transition: transform var(--mt-spring);
+}
+/* No backdrop blur: a filtered parent would flatten it, and on phones it would re-run
+   every scroll frame. Without a blur, any transparency lets page text ghost through,
+   so the fill is solid. */
+.mtab-clip {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fff, #f8f9fb);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 1),
+    inset 0 0 0 1px rgb(26 29 35 / 0.07);
+  transition: clip-path var(--mt-spring);
+}
+
+.mtab-item {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--ink-2);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 200ms ease,
+    opacity 160ms ease,
+    transform 140ms var(--ease-out);
+}
+.mtab-item svg,
+.mtab-contact svg,
+.mtab-now {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.75;
+}
+.mtab-item[aria-current] {
+  color: #fff;
+}
+.mtab-item:active,
+.mtab-contact:active {
+  transform: scale(0.92);
+}
+.mtab-item:focus-visible,
+.mtab-contact:focus-visible,
+.mtab-expand:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* the lens: a dark drop of glass under the current tab */
+.mtab-lens {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  pointer-events: none;
+  transition:
+    transform var(--mt-spring),
+    opacity 200ms ease;
+}
+.mtab-lens[data-on='false'] {
+  opacity: 0;
+}
+.mtab-lens i {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, #2c313b, #15181d);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
+  transition: transform var(--mt-jelly);
+}
+.mtab-lens[data-stretch='true'] i {
+  transition: transform 120ms var(--ease-out);
+}
+/* the current chapter's icon, shown on the lens only while minimised */
+.mtab-now {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+/* a tap target over the minimised circle; inert while the bar is open */
+.mtab-expand {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  pointer-events: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mtab-contact {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(180deg, #6f9dff, #3f74ee);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 12px 26px -12px rgb(63 116 238 / 0.6);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--mt-spring);
+}
+.mtab-contact:active {
+  transition-duration: 140ms;
+}
+.mtab-contact::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgb(84 139 255 / 0.4);
+  opacity: 0;
+  transition: opacity 200ms ease;
+  pointer-events: none;
+}
+.mtab-contact[aria-current]::after {
+  opacity: 1;
+}
+
+/* minimised */
+.mtab[data-mini='true'] .mtab-item {
+  opacity: 0;
+  pointer-events: none;
+}
+.mtab[data-mini='true'] .mtab-now {
+  opacity: 1;
+  transition-delay: 60ms;
+}
+.mtab[data-mini='true'] .mtab-expand {
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mtab-capsule,
+  .mtab-clip,
+  .mtab-lens,
+  .mtab-contact {
+    transition: opacity 160ms ease;
+  }
+  .mtab-lens i {
+    transform: none !important;
+  }
+}
+
+/* Menu button + sheet for everything that isn't a tab. */
+.mmenu-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  color: var(--ink);
+  background: rgb(255 255 255 / 0.85);
+  box-shadow: inset 0 0 0 1px var(--line);
+  -webkit-tap-highlight-color: transparent;
+}
+.mmenu-btn svg {
+  width: 20px;
+  height: 20px;
+}
+.mmenu-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgb(26 29 35 / 0.18);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms var(--ease-out);
+}
+.mmenu-scrim[data-open='true'] {
+  opacity: 1;
+  pointer-events: auto;
+}
+.mmenu {
+  position: fixed;
+  top: 72px;
+  left: 12px;
+  right: 12px;
+  padding: 6px;
+  border-radius: 22px;
+  background: rgb(255 255 255 / 0.97);
+  box-shadow:
+    inset 0 0 0 1px rgb(26 29 35 / 0.07),
+    0 24px 60px -24px rgb(26 29 35 / 0.4);
+  opacity: 0;
+  transform: translateY(-8px) scale(0.98);
+  transform-origin: top right;
+  pointer-events: none;
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 260ms var(--ease-expo);
+}
+.mmenu[data-open='true'] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.mmenu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mmenu li + li {
+  border-top: 1px solid var(--line-faint);
+}
+.mmenu-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  padding: 0 14px;
+  border-radius: 16px;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: var(--fw-medium);
+  -webkit-tap-highlight-color: transparent;
+}
+.mmenu-row:active {
+  background: rgb(26 29 35 / 0.05);
+}
+.mmenu-icon {
+  width: 19px;
+  height: 19px;
+  color: var(--slate);
+}
+.mmenu-label {
+  display: grid;
+  flex: 1;
+}
+.mmenu-label small {
+  font-size: 0.75rem;
+  font-weight: var(--fw-regular);
+  color: var(--slate);
+}
+.mmenu-go {
+  width: 16px;
+  height: 16px;
+  color: rgb(26 29 35 / 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mmenu {
+    transition-duration: 1ms;
+  }
+}
+
+/* Top bar on phones: just the mark and the menu, over a soft fade so content
+   scrolling underneath never collides with the name. No blur: it would re-run
+   on every scroll frame. */
+@media (max-width: 719px) {
+  .topbar {
+    padding: 12px 16px 18px;
+    background: linear-gradient(180deg, rgb(244 245 247 / 0.96) 0%, rgb(244 245 247 / 0.85) 62%, rgb(244 245 247 / 0) 100%);
+  }
+  .topbar .mark-name {
+    font-size: 1.0625rem;
+  }
+}

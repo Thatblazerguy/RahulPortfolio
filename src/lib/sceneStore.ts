@@ -21,6 +21,33 @@ export const sceneStore = {
   pointer: { x: 0, y: 0 },
   /** Whether the visitor prefers reduced motion. */
   reducedMotion: false,
+  /** Bumped to make the rig jump straight to the page's stage instead of easing there
+      (after a long nav jump, so the scene doesn't fly through every chapter in between). */
+  snap: 0,
 };
 
 export type SceneStore = typeof sceneStore;
+
+const stageListeners = new Set<() => void>();
+
+/** Set the narrative stage and tell listeners (the canvas wakes from idle on this). */
+export function setStage(stage: number) {
+  sceneStore.stage = stage;
+  stageListeners.forEach((fn) => fn());
+}
+
+/** Jump the scene to the current stage on its next frame (and wake an idle canvas). */
+export function snapScene() {
+  sceneStore.snap += 1;
+  setStage(sceneStore.stage);
+  // DOM pieces that ease on their own (the project wheel) settle too
+  window.dispatchEvent(new Event('portfolio:snap'));
+}
+
+/** Subscribe to stage changes; returns the unsubscribe. */
+export function onStage(fn: () => void) {
+  stageListeners.add(fn);
+  return () => {
+    stageListeners.delete(fn);
+  };
+}

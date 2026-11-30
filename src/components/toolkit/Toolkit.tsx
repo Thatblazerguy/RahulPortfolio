@@ -103,14 +103,14 @@ function Folio({
   );
 }
 
-/** Chapter 04. Toolkit, awards and certifications in one compact technical sheet. */
+/** Chapter 05. Toolkit, awards and certifications in one compact technical sheet. */
 export function Toolkit() {
   return (
     <section id="toolkit" className="tk section" data-stage="9" aria-labelledby="toolkit-title">
       <div className="shell">
         <header className="tk-head">
           <p className="label">
-            <span className="tk-idx chapter-n">04</span> / Technology, awards &amp; certifications
+            <span className="tk-idx chapter-n">05</span> / Technology, awards &amp; certifications
           </p>
           <RevealLines
             as="h2"

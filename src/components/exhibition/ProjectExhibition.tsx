@@ -166,7 +166,7 @@ function useDeckLinksHeight() {
 }
 
 /**
- * Chapter 02. One pinned section: all five projects on a wheel that the page's
+ * Chapter 03. One pinned section: all five projects on a wheel that the page's
  * own scroll turns, with the front project's details beside it. The persistent
  * studio canvas shows through (no section background).
  */
@@ -235,7 +235,7 @@ export function ProjectExhibition() {
   const deckRef = useDeckLinksHeight();
 
   return (
-    <div id="projects" className="pw" data-stage="5" data-stage-span="4" aria-labelledby="projects-title">
+    <div id="projects" className="pw" data-stage="5" data-stage-span="3.2" aria-labelledby="projects-title">
       <h2 id="projects-title" className="sr-only">
         Signature projects
       </h2>
@@ -244,7 +244,7 @@ export function ProjectExhibition() {
       <div ref={ref} className="pw-track">
         <div ref={stickyRef} className="pw-sticky">
           <p className="label pw-tag">
-            <span className="pw-idx chapter-n">02</span> / Signature projects · keep scrolling to turn
+            <span className="pw-idx chapter-n">03</span> / Signature projects · keep scrolling to turn
           </p>
           <div
             className="pw-stage"
@@ -303,7 +303,7 @@ export function ProjectExhibition() {
       <ol className="pw-list">
         <li className="pw-list-head">
           <p className="label">
-            <span className="pw-idx chapter-n">02</span> / Signature projects
+            <span className="pw-idx chapter-n">03</span> / Signature projects
           </p>
         </li>
         {allProjects.map((proj) => (

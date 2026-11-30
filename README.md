@@ -14,18 +14,19 @@ Deploy on Vercel as a Vite project (`vercel.json` rewrites routes to `index.html
 
 ## Structure
 
-Five chapters on one page, over one persistent WebGL canvas, then a short contact close:
+Six chapters on one page, over one persistent WebGL canvas, then a short contact close:
 
 1. **Introduction**: refractive glass installation (cricket ball, Formula-style car, interface sheets behind vertical fins).
-2. **Signature projects**: one pinned section. Page scroll turns a project wheel (`src/components/ui/works-wheel.tsx`, shadcn-style) through all five projects: Meeting Scribe (longest dwell) → F1 Principal → Cricket Performance Intelligence → TripWise → VentureScope, with the front project's details beside it. Phones get a plain card list. The 3D objects are fitted to a measured DOM slot (`.pw-slot` → `sceneStore.slot` → `CameraRig` → `fitSlot` in rig.ts), so card, screenshot and object share one axis at every size.
+2. **About**: a short hello (`src/components/about-intro/`, copy in `about.intro` in `src/data/about.ts`) linking to `/about`, ending on a "Scroll more to explore" cue.
+3. **Signature projects**: one pinned section. Page scroll turns a project wheel (`src/components/ui/works-wheel.tsx`, shadcn-style) through all five projects: Meeting Scribe (longest dwell) → F1 Principal → Cricket Performance Intelligence → TripWise → VentureScope, with the front project's details beside it. Phones get a plain card list. The 3D objects are fitted to a measured DOM slot (`.pw-slot` → `sceneStore.slot` → `CameraRig` → `fitSlot` in rig.ts), so card, screenshot and object share one axis at every size.
    Every project has a 3D object beside the wheel: microphone, car on its circuit, cricket ball, then a TripWise terrain tile with a route that draws itself, and a VentureScope glass radar with orbiting signal nodes (both decorative, no data implied). The timeline (turns and dwells) is defined at the top of `ProjectExhibition.tsx`.
-3. **Journey**: UAE → the move → Bengaluru, on a globe with a drawn route.
-4. **Toolkit, awards, certifications**: one compact sheet.
-5. **Experience**: SOYL AI progression, with RITMUNSOC/school leadership in a separate, secondary panel.
+4. **Journey**: UAE → the move → Bengaluru, on a globe with a drawn route.
+5. **Toolkit, awards, certifications**: one compact sheet.
+6. **Experience**: SOYL AI progression, with RITMUNSOC/school leadership in a separate, secondary panel.
 
 `/about` is a standalone page (portrait, story, education, experience, skills, awards, interests). Its copy lives in `src/data/about.ts`; education, roles, awards and certifications are read from their own data files.
 
-`/recruiter` is recruiter mode: a plain one-page summary (wins first, then experience, projects with one proof line each, education, skills). No 3D scene, no bottom dock, and it prints cleanly (Cmd+P). The "Recruiter mode" switch in the top bar toggles between it and the homepage. Copy lives in `src/data/recruiter.ts`.
+`/recruiter` is recruiter mode: a plain one-page summary (wins first, then experience, projects with one proof line each, education, skills). No 3D scene, no side nav, and it prints cleanly (Cmd+P). The "Recruiter mode" switch in the top bar toggles between it and the homepage. Copy lives in `src/data/recruiter.ts`.
 
 `/work/:slug` keeps a detailed case study for each of the three projects ("View project").
 

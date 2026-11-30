@@ -1,0 +1,150 @@
+/* ── Chapter 04 on phones (JourneyMobile.tsx): a vertical timeline ───────── */
+.mj {
+  position: relative;
+  z-index: 1;
+  padding: 4rem 0 3.5rem;
+}
+.mj .shell {
+  padding-inline: 20px;
+}
+.mj-head {
+  margin-bottom: 2.25rem;
+}
+.mj-head .label {
+  margin: 0 0 0.9rem;
+}
+.mj-heading {
+  font-size: calc(1.9rem * var(--display-optical));
+}
+
+.mj-line {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 26px;
+  list-style: none;
+}
+/* the spine */
+.mj-line::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: linear-gradient(180deg, var(--line-strong), var(--blue) 85%);
+}
+.mj-stop {
+  position: relative;
+  padding-bottom: 2.5rem;
+}
+.mj-stop:last-child {
+  padding-bottom: 0;
+}
+/* the node */
+.mj-stop::before {
+  content: '';
+  position: absolute;
+  left: -26px;
+  top: 4px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1.5px var(--ink-3, #697586);
+}
+.mj-stop--now::before {
+  background: var(--blue);
+  box-shadow: 0 0 0 5px rgb(84 139 255 / 0.16);
+}
+.mj-when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 0 0 0.6rem;
+}
+.mj-tag {
+  color: var(--ink);
+}
+.mj-title {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: var(--fw-medium);
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.mj-arrow {
+  color: var(--blue);
+}
+.mj-place {
+  margin: 0.35rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+.mj-scores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+  margin-top: 1.1rem;
+}
+.mj-score {
+  display: grid;
+  gap: 2px;
+}
+.mj-score-v {
+  font-size: 2.5rem;
+  font-weight: var(--fw-medium);
+  letter-spacing: -0.035em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.mj-score-v small {
+  margin-left: 3px;
+  font-size: 0.42em;
+  letter-spacing: 0;
+  color: var(--slate);
+}
+.mj-stop--now .mj-score-v {
+  color: var(--blue-ink, var(--ink));
+}
+.mj-note {
+  margin: 1rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--slate);
+}
+.mj-line-copy {
+  margin: 1rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.mj-route {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 1.1rem;
+}
+.mj-code {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+.mj-route-track {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: repeating-linear-gradient(90deg, var(--line-strong) 0 6px, transparent 6px 10px);
+}
+.mj-route-track i {
+  position: absolute;
+  inset: 0;
+  background: var(--blue);
+  transform-origin: 0 50%;
+}

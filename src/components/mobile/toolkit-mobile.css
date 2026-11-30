@@ -1,0 +1,156 @@
+/* ── Chapter 05 on phones (ToolkitMobile.tsx) ─────────────────────────────── */
+.mt {
+  position: relative;
+  z-index: 1;
+  padding: 4rem 0 3rem;
+}
+.mt .shell {
+  padding-inline: 20px;
+}
+.mt-head {
+  margin-bottom: 2rem;
+}
+.mt-head .label {
+  margin: 0 0 0.9rem;
+}
+.mt-heading {
+  font-size: calc(1.9rem * var(--display-optical));
+}
+
+/* one quiet line for the commit log */
+.mt-commits {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 0.9rem 0;
+  border-block: 1px solid var(--line);
+  color: var(--ink);
+}
+.mt-commits-v {
+  font-size: 2rem;
+  font-weight: var(--fw-medium);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.mt-commits-l {
+  display: grid;
+  flex: 1;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+.mt-commits-l small {
+  font-size: 0.8125rem;
+  color: var(--slate);
+}
+.mt-commits svg {
+  width: 18px;
+  height: 18px;
+  color: var(--slate);
+}
+
+.mt-block {
+  margin-top: 2.5rem;
+}
+.mt-sub {
+  margin: 0 0 1rem;
+  color: var(--ink);
+}
+
+.mt-lanes {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+}
+.mt-lane dt {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 0.55rem;
+  font-size: 0.9375rem;
+  font-weight: var(--fw-medium);
+  color: var(--ink);
+}
+.mt-lane dt small {
+  font-size: 0.75rem;
+  font-weight: var(--fw-regular);
+  color: var(--slate);
+  text-align: right;
+}
+.mt-lane dd {
+  margin: 0;
+}
+.mt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mt-chips li {
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+  background: rgb(255 255 255 / 0.75);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.mt-practices {
+  display: grid;
+  gap: 0.4rem;
+  margin: 1.5rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.mt-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mt-list li + li {
+  border-top: 1px solid var(--line-faint);
+}
+.mt-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-height: 56px;
+  padding: 0.85rem 0;
+  color: var(--ink);
+}
+.mt-row > span {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+}
+.mt-row-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: var(--blue);
+}
+.mt-row-kind {
+  font-size: 0.6875rem;
+}
+.mt-row-title {
+  font-size: 1rem;
+  font-weight: var(--fw-medium);
+  line-height: 1.3;
+}
+.mt-row-detail {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.mt-row-go {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 4px;
+  color: var(--slate);
+}

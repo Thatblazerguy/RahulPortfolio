@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { sceneStore } from '../lib/sceneStore';
+import { sceneStore, setStage } from '../lib/sceneStore';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -12,6 +12,7 @@ gsap.registerPlugin(ScrollTrigger);
  * while its top travels from the bottom of the viewport to the top.
  * The hero (`data-stage="1"` with `data-stage-mode="pin"`) drives 0 → 1 across its own height.
  * `data-stage-span="n"` makes one long section worth n stages (the project wheel).
+ * `data-stage-mode="leave"` (phone hero) advances while the section scrolls out of view.
  */
 export function useSceneStages(deps: unknown[] = []) {
   useEffect(() => {
@@ -22,11 +23,14 @@ export function useSceneStages(deps: unknown[] = []) {
     const commit = () => {
       let s = 0;
       progress.forEach((v) => (s += v));
-      sceneStore.stage = s;
+      setStage(s);
     };
 
     const triggers = els.map((el) => {
       const pin = el.dataset.stageMode === 'pin';
+      // 'leave' (phone hero): no pin; the stage advances over the first half of the section
+      // scrolling away, so the objects have stepped back before the next section arrives.
+      const leave = el.dataset.stageMode === 'leave';
       // data-stage-span="n": a long section worth n stages, spread from entering to its end.
       const span = Number(el.dataset.stageSpan ?? 1);
       const long = span > 1;
@@ -37,20 +41,27 @@ export function useSceneStages(deps: unknown[] = []) {
       };
       return ScrollTrigger.create({
         trigger: el,
-        start: pin ? 'top top' : 'top bottom',
-        end: pin || long ? 'bottom bottom' : 'top 15%',
+        start: pin || leave ? 'top top' : 'top bottom',
+        end: leave ? 'center top' : pin || long ? 'bottom bottom' : 'top 15%',
         onUpdate: (self) => set(self.progress),
         onRefresh: (self) => set(self.progress),
       });
     });
 
-    const ro = new ResizeObserver(() => ScrollTrigger.refresh());
+    // Body height changes as lazy images and fonts land, often mid-scroll on phones.
+    // A refresh re-measures every trigger, so coalesce bursts into one.
+    let refreshT = 0;
+    const ro = new ResizeObserver(() => {
+      clearTimeout(refreshT);
+      refreshT = window.setTimeout(() => ScrollTrigger.refresh(), 150);
+    });
     ro.observe(document.body);
 
     return () => {
+      clearTimeout(refreshT);
       triggers.forEach((t) => t.kill());
       ro.disconnect();
-      sceneStore.stage = 0;
+      setStage(0);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);

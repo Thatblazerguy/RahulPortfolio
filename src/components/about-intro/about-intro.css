@@ -1,0 +1,194 @@
+/* Chapter 02: About (short). Reads over the installation's post-hero pose, so the copy
+   keeps to the left half behind a soft scrim, as the hero does. */
+.ai {
+  position: relative;
+  z-index: 1;
+}
+.ai-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgb(244 245 247 / 0.92) 0%, rgb(244 245 247 / 0.72) 34%, rgb(244 245 247 / 0) 58%);
+}
+/* text | portrait, then the hook across both */
+.ai-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 36rem) minmax(0, 21rem);
+  column-gap: clamp(2.5rem, 5vw, 5.5rem);
+  align-items: center;
+}
+.ai-text {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+}
+
+/* the portrait: a print in a white mount, lifted off the glass behind it */
+.ai-portrait {
+  margin: 0;
+  padding: 8px;
+  border-radius: calc(var(--r-lg) + 8px);
+  background: linear-gradient(180deg, #fff, rgb(255 255 255 / 0.9));
+  box-shadow:
+    inset 0 0 0 1px rgb(26 29 35 / 0.06),
+    0 30px 60px -30px rgb(26 29 35 / 0.45),
+    0 8px 20px -12px rgb(26 29 35 / 0.18);
+}
+.ai-portrait-clip {
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  aspect-ratio: 3 / 4;
+  background: var(--surface-3);
+}
+.ai-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.ai-idx {
+  color: var(--ink);
+}
+.ai-title {
+  font-size: calc(clamp(2.2rem, 1.2rem + 3.2vw, 4.6rem) * var(--display-optical));
+  margin-block: 0.25rem 0.5rem;
+}
+.ai-copy {
+  display: grid;
+  gap: 0.75rem;
+}
+.ai-body {
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+
+.ai-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2.25rem;
+  margin: 0.5rem 0 0;
+  padding: 1.1rem 0 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.ai-facts li {
+  display: grid;
+  gap: 0.3rem;
+}
+.ai-fact {
+  font-size: 1rem;
+  font-weight: var(--fw-medium);
+  color: var(--ink);
+}
+.ai-actions {
+  margin-top: 0.75rem;
+}
+
+/* the hook: a quiet cue into the work, same moving line as the hero's */
+.ai-hook {
+  grid-column: 1 / -1;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: clamp(3rem, 6vw, 5.5rem);
+  color: var(--ink-2);
+  transition: color 200ms ease;
+}
+.ai-hook-line {
+  position: relative;
+  width: 1px;
+  height: 28px;
+  overflow: hidden;
+  background: rgb(26 29 35 / 0.12);
+}
+.ai-hook-line i {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  animation: scroll-cue 2.2s var(--ease-in-out) infinite;
+}
+.ai-hook-arrow {
+  width: 14px;
+  height: 14px;
+  transition: transform 200ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ai-hook:hover {
+    color: var(--ink);
+  }
+  .ai-hook:hover .ai-hook-arrow {
+    transform: translateY(2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-hook-line i {
+    animation: none;
+  }
+}
+
+/* the portrait covers more of the installation, so the scrim reaches further */
+.ai-scrim {
+  background: linear-gradient(90deg, rgb(244 245 247 / 0.92) 0%, rgb(244 245 247 / 0.75) 40%, rgb(244 245 247 / 0) 70%);
+}
+
+/* on mid-size screens the installation's ball sits behind the headline */
+@media (max-width: 1279px) {
+  .ai-scrim {
+    background: linear-gradient(90deg, rgb(244 245 247 / 0.94) 0%, rgb(244 245 247 / 0.86) 50%, rgb(244 245 247 / 0) 78%);
+  }
+}
+
+/* tablets and phones: one column, the portrait right under the headline */
+@media (max-width: 960px) {
+  .ai-inner {
+    grid-template-columns: minmax(0, 36rem);
+  }
+  .ai-text {
+    display: contents;
+  }
+  .ai-eyebrow,
+  .ai-title,
+  .ai-copy,
+  .ai-facts,
+  .ai-actions {
+    margin-bottom: 1.25rem;
+  }
+  .ai-eyebrow {
+    order: 0;
+  }
+  .ai-title {
+    order: 1;
+  }
+  .ai-portrait {
+    order: 2;
+    width: min(100%, 300px);
+    margin-bottom: 1.75rem;
+  }
+  .ai-copy {
+    order: 3;
+  }
+  .ai-facts {
+    order: 4;
+  }
+  .ai-actions {
+    order: 5;
+  }
+  .ai-hook {
+    order: 6;
+  }
+}
+
+@media (max-width: 719px) {
+  .ai-scrim {
+    background: rgb(244 245 247 / 0.86);
+  }
+  .ai-portrait-clip {
+    aspect-ratio: 4 / 5;
+  }
+  .ai-title {
+    font-size: calc(clamp(2rem, 9vw, 3rem) * var(--display-optical));
+  }
+}

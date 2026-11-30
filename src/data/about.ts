@@ -11,6 +11,19 @@ export const about = {
     height: 1467,
   },
 
+  /** Chapter 02 on the landing page: a short hello that points to /about. Same facts as below. */
+  intro: {
+    headline: { first: "Hi, I'm Rahul.", second: 'Nice to', accent: 'meet you.' },
+    lead: 'A Computer Science undergraduate at Ramaiah Institute of Technology and a Product Manager at SOYL AI in Bengaluru.',
+    body: "I grew up in Dubai, and I like work where product thinking and engineering meet.",
+    facts: [
+      { k: 'Grew up in', v: 'Dubai' },
+      { k: 'Based in', v: 'Bengaluru' },
+      { k: 'Off the clock', v: 'F1, cricket & MUN' },
+    ],
+    hook: 'Scroll more to explore',
+  },
+
   /** Second line: plain words, then the editorial (Orange Avenue) accent. */
   headline: { first: 'Curious by nature.', second: 'A builder', accent: 'by choice.' },
 

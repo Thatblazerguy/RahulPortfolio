@@ -69,12 +69,32 @@ export const defaultConfig: InstallationConfig = {
 };
 
 /** Device-tier presets layered over the defaults. */
-export function tierConfig(): Partial<InstallationConfig> & { tier: 'low' | 'medium' | 'high' } {
+export function tierConfig(): Partial<InstallationConfig> & { tier: 'low' | 'medium' | 'high'; phone?: boolean } {
   if (typeof window === 'undefined') return { tier: 'high' };
   const w = window.innerWidth;
   const coarse = window.matchMedia('(pointer: coarse)').matches;
   const ratio = Math.min(window.devicePixelRatio || 1, 2);
-  if (w < 720 || (coarse && w < 1024)) {
+  if (w < 720) {
+    // Phones: a hero-only installation. Four fins with gentle refraction, a small ball and
+    // car above the headline, one interface sheet, no racing lines. The project objects
+    // live inline in the phone project list (components/mobile), not in this canvas.
+    return {
+      tier: 'low',
+      phone: true,
+      panels: { ...defaultConfig.panels, count: 4, width: [0.62, 0.9], spacing: [0.05, 0.1], chroma: 0.35, refraction: 0.7, magnification: [0.82, 1.22], frost: [0.03, 0.08] },
+      objects: {
+        ball: { position: [-0.62, 1.95, -0.3], radius: 0.36 },
+        car: { position: [0.3, 1.15, 0.3], scale: 0.31, yaw: -0.62 },
+        ui: { position: [0.45, 1.85, -2.4], count: 1 },
+        exhibit: { position: [0, 1.95, 0], scale: 0 },
+        wheelExhibit: { position: [0, 1.95, 0], scale: 0 },
+        groupX: 0,
+      },
+      camera: { ...defaultConfig.camera, from: [0, 0.4, 13.5], to: [0, 0.6, 12.6], parallax: 0 },
+      quality: { dpr: Math.min(ratio, 1.5), fbo: 0.55, blurTaps: false, carDetail: 0.4, ballDetail: 0.4 },
+    };
+  }
+  if (coarse && w < 1024) {
     return {
       tier: 'low',
       panels: { ...defaultConfig.panels, count: 6, width: [0.5, 0.8], chroma: 0.5 },

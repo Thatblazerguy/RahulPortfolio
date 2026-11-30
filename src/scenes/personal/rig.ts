@@ -5,8 +5,8 @@ import type { InstallationConfig, Vec3 } from './config';
  * from `data-stage` sections) is damped here and mapped onto the scene.
  * Nothing in this file causes React renders.
  *
- *  0 hero start · 1 hero end
- *  2 → 5 project wheel (one section, data-stage-span="4"); its exhibits follow `ex`
+ *  0 hero start · 1 hero end · 1.8 About (the hero steps aside as it scrolls in)
+ *  1.8 → 5 project wheel (one section, data-stage-span="3.2"); its exhibits follow `ex`
  *  6 Journey: UAE · 7 Journey: the move · 8 Journey: Bengaluru
  *  9 Toolkit / awards · 10 Experience · 11 Contact finale
  */

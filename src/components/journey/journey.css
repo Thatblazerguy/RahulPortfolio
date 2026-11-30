@@ -1,4 +1,4 @@
-/* ── Chapter 03 · Journey ─────────────────────────────── */
+/* ── Chapter 04 · Journey ─────────────────────────────── */
 .journey {
   position: relative;
   z-index: 1;
@@ -178,12 +178,20 @@
 }
 .jr-route-fill {
   position: absolute;
-  inset: 0 auto 0 0;
+  inset: 0;
   background: var(--blue);
   border-radius: 2px;
+  transform-origin: 0 50%;
+}
+/* full-width runner: translateX(%) of its own width = share of the track */
+.jr-route-runner {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 .jr-route-dot {
   position: absolute;
+  left: 0;
   top: 50%;
   width: 12px;
   height: 12px;

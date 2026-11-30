@@ -30,7 +30,7 @@ import { socials } from '../../data/social';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 /**
- * Chapter 04's toolkit: one pane of liquid glass. On top, the real GitHub
+ * Chapter 05's toolkit: one pane of liquid glass. On top, the real GitHub
  * contribution calendar (fetched live, build-time snapshot as fallback); below,
  * the stack sorted by use, each use a glass tube the tools flow through.
  */

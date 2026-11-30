@@ -1,0 +1,103 @@
+/* ── Phone overrides for the shared sections (Experience, Contact) ──────────
+   Imported by pages/Home.tsx after the section components, so these win at equal
+   specificity. Same markup as desktop; on phones the glass cards give way to
+   plain type and hairlines so no panel dominates the screen. */
+@media (max-width: 719px) {
+  /* Experience: SOYL AI as a plain vertical timeline */
+  .xp.section {
+    padding-block: 4rem 3rem;
+  }
+  .xp .shell,
+  .ct .shell {
+    padding-inline: 20px;
+  }
+  .xp .xp-title {
+    font-size: calc(1.9rem * var(--display-optical));
+  }
+  .xp-card.glass {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .xp-org {
+    padding: 1rem 0;
+    border-block: 1px solid var(--line);
+    border-top-color: var(--line);
+  }
+  .xp-org-name {
+    font-size: 1.375rem;
+  }
+  .xp-role,
+  .xp-role[data-active] {
+    padding: 1rem 0 1rem 2rem;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    opacity: 1;
+  }
+  .xp-node {
+    left: 0.2rem;
+  }
+  .xp-role-title {
+    font-size: 1.125rem;
+  }
+  .xp-notes li {
+    font-size: 0.9rem;
+  }
+  .xp-lead {
+    margin-top: 2rem;
+    padding: 1.25rem 0 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  /* Contact: no card; the section itself is the close */
+  .ct {
+    min-height: 0;
+    padding-block: 4rem calc(5rem + env(safe-area-inset-bottom));
+  }
+  .ct-card.glass {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    overflow: visible;
+  }
+  .ct-sheen {
+    display: none;
+  }
+  .ct-title {
+    font-size: calc(2.2rem * var(--display-optical));
+  }
+  .ct-email {
+    font-size: 1.05rem;
+    min-height: 44px;
+  }
+  .ct-email-row .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .ct-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .ct-actions .btn {
+    --h: 48px;
+    width: 100%;
+  }
+  .ct-actions > :first-child {
+    grid-column: 1 / -1;
+  }
+  /* Magnetic wraps each button in a span with an inline display: let it fill the cell */
+  .ct-actions > * {
+    display: flex !important;
+    min-width: 0;
+  }
+}

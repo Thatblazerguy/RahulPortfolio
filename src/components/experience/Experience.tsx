@@ -5,7 +5,7 @@ import { employer, leadership } from '../../data/experience';
 import './experience.css';
 
 /**
- * Chapter 05. SOYL AI as a left-to-right progression (all roles visible at once),
+ * Chapter 06. SOYL AI as a left-to-right progression (all roles visible at once),
  * and a smaller, clearly separate extracurricular leadership panel.
  */
 export function Experience() {
@@ -18,7 +18,7 @@ export function Experience() {
       <div className="shell">
         <header className="xp-head">
           <p className="label">
-            <span className="xp-idx chapter-n">05</span> / Professional experience
+            <span className="xp-idx chapter-n">06</span> / Professional experience
           </p>
           <RevealLines
             as="h2"

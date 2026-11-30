@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { chapters } from '../../data/social';
-import { scrollToId } from '../../lib/scroll';
+import { getNavTarget, scrollToId } from '../../lib/scroll';
 
 /**
- * Five-chapter progress indicator. Desktop: a vertical rail on the right edge.
+ * Six-chapter progress indicator. Desktop: a vertical rail on the right edge.
  * Phone: a thin progress line at the very top. Never hides content.
  */
 export function ChapterRail() {
@@ -13,6 +13,8 @@ export function ChapterRail() {
 
   useEffect(() => {
     let raf = 0;
+    // ≤860px the rail is hidden (dock.css): only the top progress line needs updating.
+    const narrow = window.matchMedia('(max-width: 860px)');
     const measure = () => {
       raf = 0;
       const y = window.scrollY;
@@ -20,6 +22,7 @@ export function ChapterRail() {
       const max = Math.max(1, document.documentElement.scrollHeight - vh);
       const p = Math.min(1, y / max);
       if (bar.current) bar.current.style.transform = `scaleX(${p})`;
+      if (narrow.matches) return;
       let idx = 0;
       chapters.forEach((c, i) => {
         const el = c.hash === 'top' ? document.body : document.getElementById(c.hash);
@@ -27,7 +30,18 @@ export function ChapterRail() {
         const top = c.hash === 'top' ? 0 : el.getBoundingClientRect().top + y;
         if (y + vh * 0.45 >= top) idx = i;
       });
-      setActive(idx);
+      // while a nav click is scrolling, the rail shows the destination chapter
+      const target = getNavTarget();
+      // (a target that isn't a chapter, like Contact, belongs to the last chapter before it)
+      let locked = -1;
+      if (target) {
+        const at = (h: string) => (h === 'top' ? 0 : (document.getElementById(h)?.getBoundingClientRect().top ?? Infinity) + y);
+        const goal = at(target);
+        chapters.forEach((c, i) => {
+          if (at(c.hash) <= goal + 1) locked = i;
+        });
+      }
+      setActive(locked >= 0 ? locked : idx);
       // fill between chapter ticks: chapter index + progress through it
       const next = chapters[idx + 1] ? document.getElementById(chapters[idx + 1].hash) : null;
       const cur = chapters[idx].hash === 'top' ? 0 : (document.getElementById(chapters[idx].hash)?.getBoundingClientRect().top ?? 0) + y;
