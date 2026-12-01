@@ -3,6 +3,7 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
 import { Dock } from './components/navigation/Dock';
 import { Cursor } from './components/interactions/Cursor';
+import { LiquidGlass } from './components/interactions/LiquidGlass';
 import { Footer } from './components/footer/Footer';
 import { useReducedMotion } from './hooks/useReducedMotion';
 import Home from './pages/Home';
@@ -37,6 +38,7 @@ export default function App() {
       <ScrollManager />
       <Dock />
       <Cursor />
+      <LiquidGlass />
       <Suspense fallback={<div className="route-loading" aria-busy="true" />}>
         <Routes>
           <Route path="/" element={<Home />} />

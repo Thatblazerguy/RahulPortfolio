@@ -309,9 +309,15 @@
   width: 100%;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(180deg, #2c313b, #15181d);
+  /* a drop of dark glass: a specular cap on top, light gathering faintly at its foot */
+  background:
+    radial-gradient(120% 62% at 50% 0%, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0) 58%),
+    radial-gradient(80% 42% at 50% 104%, rgb(150 178 255 / 0.2), rgb(150 178 255 / 0) 70%),
+    linear-gradient(180deg, #2c313b, #15181d);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    inset 0 -1px 0 rgb(255 255 255 / 0.06),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.08),
     0 6px 14px -6px rgb(17 19 24 / 0.55);
   /* relaxing back from a stretch wobbles once, like a drop settling */
   transition: transform var(--sn-jelly);

@@ -1,0 +1,27 @@
+/* ── Liquid glass (lib/liquid-glass) ─────────────────────────────────────
+   Enhanced surfaces get `.lg-on` and a canvas layer (inline-styled, z-index -1) that
+   paints over their CSS fill but under their content, so text stays crisp DOM text.
+   <html data-lg="full|lite|touch|off"> says which tier the device got. */
+.lg-on {
+  isolation: isolate;
+}
+
+/* Refracting surfaces: the backdrop is bent by the lens filter (set inline) and the
+   glass tint is drawn by the light layer, densest where text sits and thin over the
+   rim, so the CSS fill steps aside. The hairline border and shadows stay. */
+.lg-refract {
+  background: transparent !important;
+}
+
+/* The contact card's CSS pointer highlight is drawn by the glass layer now; its faint
+   blue streak stays. */
+.ct-card.lg-on .ct-sheen {
+  background: linear-gradient(115deg, transparent 40%, rgb(84 139 255 / 0.07) 50%, transparent 60%);
+}
+
+/* The stack console pane is large, so its glass layer keeps a still light; the pane's
+   own pointer-following sheen (moved with translate3d) stays as the hover response,
+   and its CSS rim steps aside for the lens's rim ring. */
+.sc-pane.lg-on > .sc-rim {
+  display: none;
+}

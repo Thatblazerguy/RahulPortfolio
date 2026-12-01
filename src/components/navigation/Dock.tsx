@@ -214,7 +214,7 @@ function SideNav() {
   return (
     <nav ref={rail} className="sidenav" aria-label="Primary" style={SPRINGS} onPointerLeave={onRailLeave}>
       {!onHome && (
-        <div className="sn-solo sn-back">
+        <div className="sn-solo sn-back" data-lg="nav">
           <button type="button" className="sn-btn" aria-label="Back" onClick={back} data-cursor="link" onPointerEnter={onItemEnter} onPointerLeave={onItemLeave}>
             <ChevronLeft aria-hidden />
             <span className="sn-tip" aria-hidden>
@@ -224,7 +224,7 @@ function SideNav() {
         </div>
       )}
 
-      <ul className="sn-capsule">
+      <ul className="sn-capsule" data-lg="nav" data-lg-lens=".sn-lens">
         <li className="sn-lens" aria-hidden data-hidden={idx < 0} data-stretch={stretch !== 1} style={{ transform: lensMove }}>
           <i style={{ transform: lensShape }} />
         </li>
@@ -233,7 +233,7 @@ function SideNav() {
         ))}
       </ul>
 
-      <div className="sn-solo sn-contact">{item(contactItem)}</div>
+      <div className="sn-solo sn-contact" data-lg="nav" data-lg-tone="accent">{item(contactItem)}</div>
     </nav>
   );
 }

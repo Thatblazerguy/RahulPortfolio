@@ -182,7 +182,7 @@ export function MobileTabBar() {
       onFocus={() => mini && expand()}
     >
       <div className="mtab-capsule" style={slide}>
-        <div className="mtab-clip" style={clip}>
+        <div className="mtab-clip" style={clip} data-lg="nav" data-lg-lens=".mtab-lens">
           <span
             className="mtab-lens"
             aria-hidden
@@ -228,6 +228,8 @@ export function MobileTabBar() {
       <a
         href={`/#${contact.hash}`}
         className="mtab-contact"
+        data-lg="nav"
+        data-lg-tone="accent"
         aria-label={contact.label}
         aria-current={current === "contact" ? "location" : undefined}
         style={{

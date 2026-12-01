@@ -31,11 +31,13 @@
   --line-faint: rgb(26 29 35 / 0.05);
 
   /* Glass */
-  --glass-fill: linear-gradient(180deg, rgb(255 255 255 / 0.74), rgb(255 255 255 / 0.52));
+  /* clear glass: only a light white tint, nothing frosted (the WebGL layer adds the
+     lens and light where it can; see lib/liquid-glass) */
+  --glass-fill: linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.1));
   --glass-border: rgb(26 29 35 / 0.09);
   --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 0 0 1px rgb(255 255 255 / 0.4);
   --glass-shadow: 0 30px 80px -34px rgb(26 29 35 / 0.22);
-  --glass-blur: blur(18px) saturate(150%);
+  --glass-blur: none;
 
   /* ── Typography ──────────────────────────────────────────
      Three families, one job each:

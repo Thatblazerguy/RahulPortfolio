@@ -440,7 +440,7 @@ export function StackConsole() {
         <i />
         <i />
       </span>
-      <div ref={pane} className="sc-pane">
+      <div ref={pane} className="sc-pane" data-lg="card">
         <span className="sc-sheen" aria-hidden>
           <i ref={sheen} />
         </span>
